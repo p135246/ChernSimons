@@ -15,7 +15,8 @@ $pacletDirectory = DirectoryName[ $InputFileName ];
 
 $repository = ParentDirectory[ ParentDirectory[ $pacletDirectory ] ];
 
-$converter = FileNameJoin[ { $repository, "Resources", "MarkdownToNotebook", "MarkdownToNotebook.wl" } ];
+$converter = Replace[ Environment[ "CHERNSIMONS_MARKDOWN_CONVERTER" ],
+  Except[ _String ] :> FileNameJoin[ { $repository, "Resources", "MarkdownToNotebook", "MarkdownToNotebook.wl" } ] ];
 
 (* the third entry is the "EvaluateSeparator" mode: a reference page resets the evaluation
    context at every heading, which is right when each section reads as a self-contained block; a
@@ -28,19 +29,24 @@ $kinds = <|
 |>;
 
 BuildDocs[ arguments_List ] :=
-  Module[ { requested },
+  Module[ { requested, built },
     If[ ! FileExistsQ[ $converter ],
-      Print[ "Missing ", $converter, ": recover it per Wiki/Resources/MarkdownToNotebook.md" ]; Exit[ 1 ] ];
-    PacletDirectoryLoad[ ParentDirectory[ $pacletDirectory ] ];
+      Print[ "Missing ", $converter, ". Set CHERNSIMONS_MARKDOWN_CONVERTER as described in the paclet README." ]; Exit[ 1 ] ];
+    PacletDirectoryLoad[ $pacletDirectory ];
     Needs[ "ChernSimons`" ];
     Get[ $converter ];
+    $tutorialTitles = Association[ Map[ page |->
+      ("paclet:ChernSimons/tutorial/" <> Last[ page ]) -> Lookup[ PageMetadata[ page ], "Title", Last[ page ] ],
+      KindPages[ "Tutorials" ] ] ];
     requested = Requested[ arguments ];
-    If[ requested === { }, Print[ "Up to date: ", Length @ AllPages[ ], " pages" ]; Exit[ 0 ] ];
+    If[ requested === { },
+      If[ arguments === { }, Print[ "Up to date: ", Length @ AllPages[ ], " pages" ]; Exit[ 0 ],
+        Print[ "No matching documentation pages: ", arguments ]; Exit[ 1 ] ] ];
     Print[ Length @ requested, " page", If[ Length @ requested === 1, "", "s" ], " to build" ];
-    Scan[ BuildPage, requested ];
-    Scan[ page |-> If[ FileExistsQ[ TargetPath[ page ] ], Polish[ page, TargetPath[ page ] ] ], requested ];
+    built = Map[ BuildPage, requested ];
     Scan[ kind |-> Print[ "  ", kind, ": ", Length @ FileNames[ "*.nb", TargetDirectory[ kind ] ], " built" ],
-      Keys[ $kinds ] ]
+      Keys[ $kinds ] ];
+    If[ ! AllTrue[ built, TrueQ ], Exit[ 1 ] ]
   ]
 
 Requested[ arguments_List ] :=
@@ -70,16 +76,25 @@ SourcePath[ { kind_String, name_String } ] :=
 TargetPath[ { kind_String, name_String } ] :=
   FileNameJoin[ { TargetDirectory[ kind ], name <> ".nb" } ]
 
-StaleQ[ page_List ] :=
-  ! FileExistsQ[ TargetPath[ page ] ] || FileDate[ SourcePath[ page ] ] > FileDate[ TargetPath[ page ] ]
+StaleQ[ page_List ] := With[ { target = TargetPath[ page ] },
+  ! FileExistsQ[ target ] || AnyTrue[ PageSources[ page ], file |-> FileDate[ file ] > FileDate[ target ] ] ]
+
+PageSources[ page_List ] := Prepend[
+  If[ First[ page ] === "Symbols", { }, Select[
+    Map[ name |-> SourcePath[ { "Tutorials", name } ], asList @ Lookup[ PageMetadata[ page ], "RelatedTutorials", { } ] ],
+    FileExistsQ ] ],
+  SourcePath[ page ] ]
+
+PageMetadata[ page_List ] := First[ extractFrontmatter[ Import[ SourcePath[ page ], "Text" ] ] ]
 
 BuildPage[ page_List ] :=
-  Module[ { target = TargetPath[ page ], result },
-    result = MarkdownToNotebook[ SourcePath[ page ], target,
+  Module[ { target = TargetPath[ page ], notebook },
+    notebook = MarkdownToNotebook[ SourcePath[ page ], "Notebook",
       "EvaluateSeparator" -> $kinds[ First @ page ][[ 3 ]] ];
-    Print[ If[ FileExistsQ[ target ], "  built  ", "  FAILED " ], First[ page ], "/", Last[ page ],
-      If[ FileExistsQ[ target ], " (" <> ToString @ Round[ FileByteCount[ target ] / 1024 ] <> " kB)", "" ] ];
-    If[ ! FileExistsQ[ target ], Print[ "    ", Short[ result, 4 ] ] ]
+    If[ ! MatchQ[ notebook, _Notebook ] || Export[ target, Polish[ page, notebook ], "NB" ] === $Failed,
+      Print[ "  FAILED ", First[ page ], "/", Last[ page ] ]; Return[ False ] ];
+    Print[ "  built  ", First[ page ], "/", Last[ page ], " (", Round[ FileByteCount[ target ] / 1024 ], " kB)" ];
+    True
   ]
 
 Scan[ kind |-> If[ ! DirectoryQ[ TargetDirectory[ kind ] ],
@@ -89,16 +104,18 @@ Scan[ kind |-> If[ ! DirectoryQ[ TargetDirectory[ kind ] ],
    the built-in pages set it, not at 0.9 of it; and a guide's Abstract is one cell per paragraph,
    with an image line of the Abstract as a centered picture, where the Guide template joins the
    paragraphs into one cell and drops the image *)
-Polish[ page_List, target_String ] :=
-  Module[ { notebook = Get[ target ] },
+Polish[ page_List, source_Notebook ] :=
+  Module[ { notebook = source },
     If[ First[ page ] === "Guides",
       With[ { cells = AbstractCells[ SourcePath[ page ] ] },
         If[ cells =!= { },
           notebook = notebook /. Cell[ _, "GuideAbstract", ___ ] :> Sequence @@ cells ] ] ];
-    notebook = notebook /. Cell[ BoxData[ boxes_ ], "InlineFormula", before___, FontSize -> _, after___ ] :> Cell[ BoxData[ boxes ], "InlineFormula", before, after ];
-    Export[ target, notebook ];
-    Print[ "  polished ", First[ page ], "/", Last[ page ], ": ", Count[ notebook, Cell[ _, "GuideAbstract", ___ ], Infinity ], " abstract cells, ",
-      Count[ notebook, Cell[ _, "InlineFormula", ___, FontSize -> _, ___ ], Infinity ], " reduced-size formulas" ]
+    notebook /. {
+      Cell[ BoxData[ boxes_ ], "InlineFormula", before___, FontSize -> _, after___ ] :>
+        Cell[ BoxData[ boxes ], "InlineFormula", before, after ],
+      TemplateBox[ { Cell[ TextData[ name_String ] ], uri_String }, "RefLinkPlain", opts___ ] /;
+          name === FileNameTake[ uri ] && KeyExistsQ[ $tutorialTitles, uri ] :>
+        TemplateBox[ { Cell[ TextData[ $tutorialTitles[ uri ] ] ], uri }, "RefLinkPlain", opts ] }
   ]
 
 AbstractCells[ source_String ] :=

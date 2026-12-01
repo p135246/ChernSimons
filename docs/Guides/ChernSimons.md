@@ -8,7 +8,7 @@ URI: ChernSimons/guide/ChernSimons
 Description: The large n limit of Chern-Simons theory: canonical Lie bialgebras of cyclic words, the Beilinson-Drinfeld formalism and its Maurer-Cartan elements, algebraic models, and homotopy algebras
 Keywords: [Chern-Simons theory, large n limit, cyclic words, IBL infinity, involutive bi-Lie algebra, Beilinson-Drinfeld algebra, Maurer-Cartan element, string topology, symplectic field theory, Sullivan model, Hodge decomposition, A-infinity algebra]
 RelatedGuides: [CanonicalLieBialgebra, BeilinsonDrinfeldFormalism, AlgebraicModels, HomotopyAlgebras]
-RelatedTutorials: [FromASullivanModelToAnIBLAlgebra, HodgeTypeAndTheNondegenerateQuotient, TheCanonicalIBLAlgebraOfTheCircle]
+RelatedTutorials: [FromASullivanModelToAnIBLAlgebra, HodgeTypeAndTheNondegenerateQuotient, TheStandardPropagatorOnTheCircle, TheCanonicalIBLAlgebraOfTheCircle]
 Links: ["[Cieliebak, Fukaya, Latschev: Homological algebra related to surfaces with boundary (2015)](https://arxiv.org/abs/1508.02741)",
   "[Hájek: Twisted IBL-infinity-algebra and string topology: first look and examples (2018)](https://arxiv.org/abs/1811.05281)",
   "[Hájek: IBL-infinity model of string topology from perturbative Chern-Simons theory (2020)](https://arxiv.org/abs/2003.07933)",
@@ -33,6 +33,10 @@ If the manifold is simply connected, the structure is related to **string topolo
 The areas of the paclet are the canonical Lie bialgebras of cyclic words, the Beilinson-Drinfeld formalism with its Maurer-Cartan elements, the algebraic models from which the graded alphabet of the cyclic words is read, and the homotopy algebras. Each area has its own guide.
 
 ## Functions
+
+### Research Computations
+
+- [A Homology Class in the Degenerate Circle Twist](paclet:ChernSimons/tutorial/HomologyOfTheDegenerateCircleTwist) computes an exact homology block and gives a cyclic word representing its nonzero class.
 
 ### [Canonical Lie Bialgebra](paclet:ChernSimons/guide/CanonicalLieBialgebra)
 

@@ -8,7 +8,7 @@ URI: ChernSimons/guide/CanonicalLieBialgebra
 Description: Graded alphabets with a pairing and their cyclic words, the exterior and symmetric products and the degree shift, the differential, bracket and co-bracket of cyclic words, and the canonical Lie bialgebra they make
 Keywords: [canonical Lie bialgebra, string algebra, cyclic words, graded alphabet, pairing, Koszul sign, exterior product, symmetric product, degree shift, cyclic Hochschild differential, string bracket, string co-bracket, involutive bi-Lie algebra, dIBL algebra]
 RelatedGuides: [ChernSimons]
-RelatedTutorials: [TheCanonicalIBLAlgebraOfTheCircle]
+RelatedTutorials: [TheCanonicalIBLAlgebraOfTheCircle, HomologyOfTheDegenerateCircleTwist]
 ---
 
 ## Abstract

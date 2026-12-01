@@ -1,0 +1,1014 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     37920,       1005]
+NotebookOptionsPosition[     33067,        912]
+NotebookOutlinePosition[     33990,        939]
+CellTagsIndexPosition[     33947,        936]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["The Propagator Jump and Circle Graph Weights", "Title",
+ CellID->509267359,ExpressionUUID->"4ddb5767-1f00-4973-a411-49eacd07850d"],
+
+Cell[TextData[{
+ "The standard Hodge propagator on the unit circle ",
+ Cell[BoxData[
+  RowBox[{
+   SuperscriptBox[
+    StyleBox["S", "TI"], "1"], "=", "\:211d", "/", "\:2124"}]], 
+  "InlineFormula",ExpressionUUID->"cb7f10cc-786c-4426-b1b0-9ff40804475e"],
+ " jumps when its two arguments meet. We can cut a circular graph at one \
+vertex and integrate over the internal vertices of the resulting path. Does \
+the integrated path still jump as its endpoints meet, and what weight do we \
+obtain by closing it? With volume form ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["d",
+    FontSlant->"Plain"], 
+   StyleBox["x", "TI"]}]], "InlineFormula",ExpressionUUID->
+  "3ccc961a-b4f0-4889-b45d-87f81966fb24"],
+ ", we can compute both by integrating polynomials on the two sides of the \
+jump."
+}], "Text",ExpressionUUID->"95cb0c8f-a372-454b-a28f-67d186ed2865"],
+
+Cell["The two sides of the diagonal", "Section",ExpressionUUID->"87e4f822-7dcc-43d9-aa3a-aa31b4dc503d"],
+
+Cell[TextData[{
+ "For distinct points ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["x", "TI"], ",", 
+   StyleBox["y", "TI"]}]], "InlineFormula",ExpressionUUID->
+  "cad5c620-f9fc-4418-ace2-baef2a357cc6"],
+ " of ",
+ Cell[BoxData[
+  SuperscriptBox[
+   StyleBox["S", "TI"], "1"]], "InlineFormula",ExpressionUUID->
+  "03145ebe-eb42-4f30-bb18-53cdc986f57d"],
+ ", set ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["t", "TI"], "=", 
+   StyleBox["Mod",
+    FontSlant->"Plain"], 
+   StyleBox["(",
+    SpanMaxSize->1], 
+   RowBox[{
+    RowBox[{
+     StyleBox["y", "TI"], "-", 
+     StyleBox["x", "TI"]}], ",", "1"}], 
+   StyleBox[")",
+    SpanMaxSize->1]}]], "InlineFormula",ExpressionUUID->
+  "431bc72e-8349-4e5b-b92c-8bc7f839bba8"],
+ ", so that ",
+ Cell[BoxData[
+  RowBox[{"0", "<", 
+   StyleBox["t", "TI"], "<", "1"}]], "InlineFormula",ExpressionUUID->
+  "ddfcfca5-2ff7-45b7-8388-ceacff3a8f98"],
+ ". In this coordinate the standard propagator is ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["p", "TI"], 
+   StyleBox["(",
+    SpanMaxSize->1], 
+   RowBox[{
+    StyleBox["x", "TI"], ",", 
+    StyleBox["y", "TI"]}], 
+   StyleBox[")",
+    SpanMaxSize->1], "=", 
+   StyleBox["t", "TI"], "-", 
+   FractionBox["1", "2"]}]], "InlineFormula",ExpressionUUID->
+  "8ed813ba-59af-4c35-ba26-93d47aae4d79"],
+ ". As ",
+ Cell[BoxData[
+  StyleBox["y", "TI"]], "InlineFormula",ExpressionUUID->
+  "de8e224b-e514-45a5-be30-fb30f0f3001f"],
+ " approaches ",
+ Cell[BoxData[
+  StyleBox["x", "TI"]], "InlineFormula",ExpressionUUID->
+  "7eafe370-49ea-4934-8303-a5551172e54a"],
+ " from the two sides, ",
+ Cell[BoxData[
+  StyleBox["t", "TI"]], "InlineFormula",ExpressionUUID->
+  "100b0c7d-0200-4451-81dc-084df072cdef"],
+ " approaches ",
+ Cell[BoxData[
+ "0"], "InlineFormula",ExpressionUUID->"ece25343-8e02-46cb-982a-6f1b202078e0"],
+ " or ",
+ Cell[BoxData[
+ "1"], "InlineFormula",ExpressionUUID->"ef320491-e68a-4d58-8a32-864025dd2310"],
+ ". The cut interval keeps the two limits separate. The open circles mark the \
+boundary values ",
+ Cell[BoxData[
+  RowBox[{"-", 
+   FractionBox["1", "2"]}]], "InlineFormula",ExpressionUUID->
+  "de27ff79-0523-49d7-805f-123e0d09ab47"],
+ " and ",
+ Cell[BoxData[
+  FractionBox["1", "2"]], "InlineFormula",ExpressionUUID->
+  "11de7393-44a1-4b99-b2bf-0be84d99444b"],
+ "."
+}], "Text",ExpressionUUID->"bc45bc53-aaae-4094-988d-5793ea69f99a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"endpoints", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"0", ",", " ", 
+       RowBox[{
+        RowBox[{"-", "1"}], "/", "2"}]}], "}"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", " ", 
+       RowBox[{"1", "/", "2"}]}], "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"t", " ", "-", " ", 
+    RowBox[{"1", "/", "2"}]}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", " ", "0", ",", " ", "1"}], "}"}], ",", "\n", "  ", 
+   RowBox[{"Frame", " ", "->", " ", "True"}], ",", " ", 
+   RowBox[{"FrameLabel", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"\"\<Separation t\>\"", ",", " ", "\"\<p(0,t)\>\""}], "}"}]}], ",",
+    "\n", "  ", 
+   RowBox[{"PlotRange", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"-", "1"}], "/", "10"}], ",", " ", 
+        RowBox[{"11", "/", "10"}]}], "}"}], ",", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"-", "3"}], "/", "5"}], ",", " ", 
+        RowBox[{"3", "/", "5"}]}], "}"}]}], "}"}]}], ",", " ", 
+   RowBox[{"PlotStyle", " ", "->", " ", "Blue"}], ",", "\n", "  ", 
+   RowBox[{"Epilog", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"Blue", ",", " ", 
+      RowBox[{"AbsolutePointSize", "[", "10", "]"}], ",", " ", 
+      RowBox[{"Point", "[", "endpoints", "]"}], ",", "\n", "    ", "White", ",",
+       " ", 
+      RowBox[{"AbsolutePointSize", "[", "6", "]"}], ",", " ", 
+      RowBox[{"Point", "[", "endpoints", "]"}]}], "}"}]}]}], "]"}]}], "Input",\
+
+ CellLabel->"In[1]:= ",ExpressionUUID->"db63b1b5-de12-45b5-b592-e0f002aba203"],
+
+Cell[BoxData[
+ GraphicsBox[
+  InterpretationBox[{
+    TagBox[{{{}, {}, 
+       TagBox[
+        {RGBColor[0, 0, 1], AbsoluteThickness[2], Opacity[1.], 
+         LineBox[CompressedData["
+1:eJwtlHs41XcAh10fynJL9ZwKEc2tkuyo1D4VK7m0iIeW3Co1asnsQW3pbEep
+GE+zJvdyiSwntyiHr3smd8ed37eOk45bP1Yy1rL2PPvj87zP++/7x0fP75zL
+STkZGRmnj/uP9ielHVVjbp9vwsrxxUVKFGxWB1GOJc7Nr4+aX6Bka1pCchHH
+Fg+Ltmx4M0uJQ0tvYQrHFVuNnPxGJyhxPzFXcZNzAlYa/IHmXkqGN1+1ieGE
+YM/ITNNtASXpK768cp3Dx+GrLXlbvSnhKRd9eo0Tj7A2/tlTlQzxOHJHMD2T
+iW6Ryni17zBRWeR57tcRQLfqnJbV2iFi6PxaWnujGKWBdYpqwwMktHU7Et4+
+hl/0lun+H/vJqmINRlaWYOHmxSiCPvJIbNPctrMGWaoMJ+FFD6kJSFlzZLIO
+afZbgruudZPZDbvUHpx9iitnfMOMD4iI3Hye+hrDJkTI3w8Nnuok3EWfR4fz
+m3HycptBT04HaeZbtjaYtCGx4mVCckA70Y2bmM993Y4aavTJ7/qtZGKOMt3m
+nTBR373XNfUZyRwvb1L9uQtlJlEB4pFGoqp9j5VIRJDUF6zjchtI9Ncl/ukG
+PZCa/WpBHtWSd7vzJKcjeqF1KZe7SbaahFjUFa+s7YM5lzXLeiMkNL/uRofe
+APi2U+2Pw0rJ3wGiJOMLg9ByzY87sqqQmO5R+uBfPoScd/VqjQb3yf67eqcK
+VjGIG3wZM8ZPJaHa3vovPCnWOa8tHjzOJ2aTbiq9Ts8ho3Kxu+a7n7BcbVq5
+buE5fMSyOjyPNCiQJMH65BfYPV0+v6MmF4GW5f1LHMTwyOhvOehRiLwDfumV
+7z66k6b8bEkpZidWq4/eGkGOd+9l81IhSg7vl4+3lUB0UHvZIc1qRNhFphWP
+SvBeb8WlzsRa6A3b92VEvgQ/xNQ3dmUDdljx4zkWo5AOqbv4NzbCU6dtXrZr
+FEHhO18pOT7DbFOMOIj3CiJTq+u1iq1IUPAKcTGQwnyJUJpp147lTMlduTop
+NggDv1CM6oDiDzzX7efHsHRBLjdY3AmZXC+BWHMcMi4VXvWGIgQnCmI0a8Yh
+sfReY8jvRoVplLLGNxO44K6uoT/UAw37YLMfVSehHy/xUNDuw9DG9q5w4STK
+jqbfexPWj4epMJB4TcFnV4RdY8UAjgm4GtofpvDE66z+jveDuBx5hzd0//XH
+vjbyj92G8UCqnaTqyOKrDmuudgKDqJRIH+YgC3VrlWphCoMTLlOG+c4sGjMH
+HDwzGKwVCh86ubPYFhbum5TP4Hrs0YZoPxZauqXRnHoGp7m3Z5aGs2g/YzGy
+4k8G+nwtO6VsFrbKxnGqjhQftn2/rDeHxfvzf63Od6bonxrpzM5jUTj4NMvJ
+nSLOvejYvgIW6wT+5dF+FIsmLt9GCll8cMscXRpOMdQRmyrfxaIsQ3eXUjZF
+2ZW5413dLIKWsU+z8yjirb2NM/pYGIVWuuwroHDI2lS8l2Fxy/7Y6UghxZOw
+lj94YyxCZhJ/ke+iuLXxs1jnSRZmRwN0MvoozouTXfVYFuK67bl7GQojxzO0
+6i2LQwl9lbwxCgVZUWbcHAtluZwDeizF8xLrAJ8FFlWBoaKqtxTCgIzN5v+w
+COve5+2zQPGbrsrs4iKL//8L/wJjPIED
+          "]]},
+        Annotation[#, "Charting`Private`Tag#1"]& ]}, {}},
+     {"WolframDynamicHighlight", <|
+      "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>}], 
+    StyleBox[
+     DynamicBox[(Charting`HighlightActionBox["DynamicHighlight", {}, 
+       Slot["HighlightElements"], 
+       Slot["LayoutOptions"], 
+       Slot["Meta"], 
+       Charting`HighlightActionFunction["DynamicHighlight", {{{{}, {}, 
+           Annotation[{
+             Directive[
+              Opacity[1.], 
+              AbsoluteThickness[2], 
+              RGBColor[0, 0, 1]], 
+             Line[CompressedData["
+1:eJwtlHs41XcAh10fynJL9ZwKEc2tkuyo1D4VK7m0iIeW3Co1asnsQW3pbEep
+GE+zJvdyiSwntyiHr3smd8ed37eOk45bP1Yy1rL2PPvj87zP++/7x0fP75zL
+STkZGRmnj/uP9ielHVVjbp9vwsrxxUVKFGxWB1GOJc7Nr4+aX6Bka1pCchHH
+Fg+Ltmx4M0uJQ0tvYQrHFVuNnPxGJyhxPzFXcZNzAlYa/IHmXkqGN1+1ieGE
+YM/ITNNtASXpK768cp3Dx+GrLXlbvSnhKRd9eo0Tj7A2/tlTlQzxOHJHMD2T
+iW6Ryni17zBRWeR57tcRQLfqnJbV2iFi6PxaWnujGKWBdYpqwwMktHU7Et4+
+hl/0lun+H/vJqmINRlaWYOHmxSiCPvJIbNPctrMGWaoMJ+FFD6kJSFlzZLIO
+afZbgruudZPZDbvUHpx9iitnfMOMD4iI3Hye+hrDJkTI3w8Nnuok3EWfR4fz
+m3HycptBT04HaeZbtjaYtCGx4mVCckA70Y2bmM993Y4aavTJ7/qtZGKOMt3m
+nTBR373XNfUZyRwvb1L9uQtlJlEB4pFGoqp9j5VIRJDUF6zjchtI9Ncl/ukG
+PZCa/WpBHtWSd7vzJKcjeqF1KZe7SbaahFjUFa+s7YM5lzXLeiMkNL/uRofe
+APi2U+2Pw0rJ3wGiJOMLg9ByzY87sqqQmO5R+uBfPoScd/VqjQb3yf67eqcK
+VjGIG3wZM8ZPJaHa3vovPCnWOa8tHjzOJ2aTbiq9Ts8ho3Kxu+a7n7BcbVq5
+buE5fMSyOjyPNCiQJMH65BfYPV0+v6MmF4GW5f1LHMTwyOhvOehRiLwDfumV
+7z66k6b8bEkpZidWq4/eGkGOd+9l81IhSg7vl4+3lUB0UHvZIc1qRNhFphWP
+SvBeb8WlzsRa6A3b92VEvgQ/xNQ3dmUDdljx4zkWo5AOqbv4NzbCU6dtXrZr
+FEHhO18pOT7DbFOMOIj3CiJTq+u1iq1IUPAKcTGQwnyJUJpp147lTMlduTop
+NggDv1CM6oDiDzzX7efHsHRBLjdY3AmZXC+BWHMcMi4VXvWGIgQnCmI0a8Yh
+sfReY8jvRoVplLLGNxO44K6uoT/UAw37YLMfVSehHy/xUNDuw9DG9q5w4STK
+jqbfexPWj4epMJB4TcFnV4RdY8UAjgm4GtofpvDE66z+jveDuBx5hzd0//XH
+vjbyj92G8UCqnaTqyOKrDmuudgKDqJRIH+YgC3VrlWphCoMTLlOG+c4sGjMH
+HDwzGKwVCh86ubPYFhbum5TP4Hrs0YZoPxZauqXRnHoGp7m3Z5aGs2g/YzGy
+4k8G+nwtO6VsFrbKxnGqjhQftn2/rDeHxfvzf63Od6bonxrpzM5jUTj4NMvJ
+nSLOvejYvgIW6wT+5dF+FIsmLt9GCll8cMscXRpOMdQRmyrfxaIsQ3eXUjZF
+2ZW5413dLIKWsU+z8yjirb2NM/pYGIVWuuwroHDI2lS8l2Fxy/7Y6UghxZOw
+lj94YyxCZhJ/ke+iuLXxs1jnSRZmRwN0MvoozouTXfVYFuK67bl7GQojxzO0
+6i2LQwl9lbwxCgVZUWbcHAtluZwDeizF8xLrAJ8FFlWBoaKqtxTCgIzN5v+w
+COve5+2zQPGbrsrs4iKL//8L/wJjPIED
+              "]]}, "Charting`Private`Tag#1"]}}, {}}, <|
+        "HighlightElements" -> <|
+          "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+         "LayoutOptions" -> <|
+          "PanelPlotLayout" -> <||>, 
+           "PlotRange" -> {{-0.1, 1.1}, {-0.6, 0.6}}, 
+           "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+           "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+           "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), 
+           "DefaultStyle" -> {
+             Directive[
+              Opacity[1.], 
+              AbsoluteThickness[2], 
+              RGBColor[0, 0, 1]]}, 
+           "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+               (Identity[#]& )[
+                Part[#, 1]], 
+               (Identity[#]& )[
+                Part[#, 2]]}& ), 
+             "ScalingFunctions" -> {{Identity, Identity}, {
+               Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+           False|>, 
+         "Meta" -> <|
+          "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+           Plot, "GroupHighlight" -> False|>|>]]& )[<|
+       "HighlightElements" -> <|
+         "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+        "LayoutOptions" -> <|
+         "PanelPlotLayout" -> <||>, "PlotRange" -> {{-0.1, 1.1}, {-0.6, 0.6}},
+           "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+          "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+          "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), 
+          "DefaultStyle" -> {
+            Directive[
+             Opacity[1.], 
+             AbsoluteThickness[2], 
+             RGBColor[0, 0, 1]]}, 
+          "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+              (Identity[#]& )[
+               Part[#, 1]], 
+              (Identity[#]& )[
+               Part[#, 2]]}& ), 
+            "ScalingFunctions" -> {{Identity, Identity}, {
+              Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>,
+         "Meta" -> <|
+         "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+          Plot, "GroupHighlight" -> False|>|>]],
+     Selectable->False]},
+   Annotation[{{{{}, {}, 
+       Annotation[{
+         Directive[
+          Opacity[1.], 
+          AbsoluteThickness[2], 
+          RGBColor[0, 0, 1]], 
+         Line[CompressedData["
+1:eJwtlHs41XcAh10fynJL9ZwKEc2tkuyo1D4VK7m0iIeW3Co1asnsQW3pbEep
+GE+zJvdyiSwntyiHr3smd8ed37eOk45bP1Yy1rL2PPvj87zP++/7x0fP75zL
+STkZGRmnj/uP9ielHVVjbp9vwsrxxUVKFGxWB1GOJc7Nr4+aX6Bka1pCchHH
+Fg+Ltmx4M0uJQ0tvYQrHFVuNnPxGJyhxPzFXcZNzAlYa/IHmXkqGN1+1ieGE
+YM/ITNNtASXpK768cp3Dx+GrLXlbvSnhKRd9eo0Tj7A2/tlTlQzxOHJHMD2T
+iW6Ryni17zBRWeR57tcRQLfqnJbV2iFi6PxaWnujGKWBdYpqwwMktHU7Et4+
+hl/0lun+H/vJqmINRlaWYOHmxSiCPvJIbNPctrMGWaoMJ+FFD6kJSFlzZLIO
+afZbgruudZPZDbvUHpx9iitnfMOMD4iI3Hye+hrDJkTI3w8Nnuok3EWfR4fz
+m3HycptBT04HaeZbtjaYtCGx4mVCckA70Y2bmM993Y4aavTJ7/qtZGKOMt3m
+nTBR373XNfUZyRwvb1L9uQtlJlEB4pFGoqp9j5VIRJDUF6zjchtI9Ncl/ukG
+PZCa/WpBHtWSd7vzJKcjeqF1KZe7SbaahFjUFa+s7YM5lzXLeiMkNL/uRofe
+APi2U+2Pw0rJ3wGiJOMLg9ByzY87sqqQmO5R+uBfPoScd/VqjQb3yf67eqcK
+VjGIG3wZM8ZPJaHa3vovPCnWOa8tHjzOJ2aTbiq9Ts8ho3Kxu+a7n7BcbVq5
+buE5fMSyOjyPNCiQJMH65BfYPV0+v6MmF4GW5f1LHMTwyOhvOehRiLwDfumV
+7z66k6b8bEkpZidWq4/eGkGOd+9l81IhSg7vl4+3lUB0UHvZIc1qRNhFphWP
+SvBeb8WlzsRa6A3b92VEvgQ/xNQ3dmUDdljx4zkWo5AOqbv4NzbCU6dtXrZr
+FEHhO18pOT7DbFOMOIj3CiJTq+u1iq1IUPAKcTGQwnyJUJpp147lTMlduTop
+NggDv1CM6oDiDzzX7efHsHRBLjdY3AmZXC+BWHMcMi4VXvWGIgQnCmI0a8Yh
+sfReY8jvRoVplLLGNxO44K6uoT/UAw37YLMfVSehHy/xUNDuw9DG9q5w4STK
+jqbfexPWj4epMJB4TcFnV4RdY8UAjgm4GtofpvDE66z+jveDuBx5hzd0//XH
+vjbyj92G8UCqnaTqyOKrDmuudgKDqJRIH+YgC3VrlWphCoMTLlOG+c4sGjMH
+HDwzGKwVCh86ubPYFhbum5TP4Hrs0YZoPxZauqXRnHoGp7m3Z5aGs2g/YzGy
+4k8G+nwtO6VsFrbKxnGqjhQftn2/rDeHxfvzf63Od6bonxrpzM5jUTj4NMvJ
+nSLOvejYvgIW6wT+5dF+FIsmLt9GCll8cMscXRpOMdQRmyrfxaIsQ3eXUjZF
+2ZW5413dLIKWsU+z8yjirb2NM/pYGIVWuuwroHDI2lS8l2Fxy/7Y6UghxZOw
+lj94YyxCZhJ/ke+iuLXxs1jnSRZmRwN0MvoozouTXfVYFuK67bl7GQojxzO0
+6i2LQwl9lbwxCgVZUWbcHAtluZwDeizF8xLrAJ8FFlWBoaKqtxTCgIzN5v+w
+COve5+2zQPGbrsrs4iKL//8L/wJjPIED
+          "]]}, "Charting`Private`Tag#1"]}}, {}}, <|
+    "HighlightElements" -> <|
+      "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+     "LayoutOptions" -> <|
+      "PanelPlotLayout" -> <||>, "PlotRange" -> {{-0.1, 1.1}, {-0.6, 0.6}}, 
+       "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0}, 
+       "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+       "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+         Directive[
+          Opacity[1.], 
+          AbsoluteThickness[2], 
+          RGBColor[0, 0, 1]]}, 
+       "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+           (Identity[#]& )[
+            Part[#, 1]], 
+           (Identity[#]& )[
+            Part[#, 2]]}& ), 
+         "ScalingFunctions" -> {{Identity, Identity}, {Identity, Identity}}|>,
+        "Primitives" -> {}, "GCFlag" -> False|>, 
+     "Meta" -> <|
+      "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+       Plot, "GroupHighlight" -> False|>|>, "DynamicHighlight"]],
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, 0},
+  DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+  DisplayFunction->Identity,
+  Epilog->{
+    RGBColor[0, 0, 1], 
+    AbsolutePointSize[10], 
+    PointBox[
+     NCache[{{0, 
+        Rational[-1, 2]}, {1, 
+        Rational[1, 2]}}, {{0, -0.5}, {1, 0.5}}]], 
+    GrayLevel[1], 
+    AbsolutePointSize[6], 
+    PointBox[
+     NCache[{{0, 
+        Rational[-1, 2]}, {1, 
+        Rational[1, 2]}}, {{0, -0.5}, {1, 0.5}}]]},
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{
+     FormBox[
+      TagBox["\"p(0,t)\"", HoldForm], TraditionalForm], None}, {
+     FormBox[
+      TagBox["\"Separation t\"", HoldForm], TraditionalForm], None}},
+  FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+  GridLines->{None, None},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImagePadding->All,
+  Method->{
+   "DefaultBoundaryStyle" -> Automatic, 
+    "DefaultGraphicsInteraction" -> {
+     "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+      "Effects" -> {
+       "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+        "Droplines" -> {
+         "freeformCursorMode" -> True, 
+          "placement" -> {"x" -> "All", "y" -> "None"}}}}, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "ScalingFunctions" -> None, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotInteractivity:>True,
+  PlotRange->{{-0.1, 1.1}, {-0.6, 0.6}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{0, 0}, {0, 0}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"bf8c79f0-18bc-4001-9346-bc2a95b04b2a"]
+}, Open  ]],
+
+Cell["Integrating along the cut graph", "Section",ExpressionUUID->"9121ed15-deb3-49c7-9e03-feec0be86d09"],
+
+Cell[TextData[{
+ "Write ",
+ Cell[BoxData[
+  RowBox[{
+   SubscriptBox[
+    StyleBox["b", "TI"], 
+    StyleBox["k", "TI"]], 
+   StyleBox["(",
+    SpanMaxSize->1], 
+   StyleBox["t", "TI"], 
+   StyleBox[")",
+    SpanMaxSize->1]}]], "InlineFormula",ExpressionUUID->
+  "f39ddf43-26e9-4a05-94e9-99562e88997d"],
+ " for the integral along a path with ",
+ Cell[BoxData[
+  StyleBox["k", "TI"]], "InlineFormula",ExpressionUUID->
+  "7c5cefc5-ccd1-4868-a71c-96cafa0b64bc"],
+ " propagator edges and endpoints ",
+ Cell[BoxData[
+ "0"], "InlineFormula",ExpressionUUID->"9aed0854-3413-4e15-b59b-3359ed9b77cf"],
+ " and ",
+ Cell[BoxData[
+  StyleBox["t", "TI"]], "InlineFormula",ExpressionUUID->
+  "99351c0b-ad9a-4731-9408-04e504ecb0ed"],
+ ". Thus ",
+ Cell[BoxData[
+  RowBox[{
+   SubscriptBox[
+    StyleBox["b", "TI"], "1"], 
+   StyleBox["(",
+    SpanMaxSize->1], 
+   StyleBox["t", "TI"], 
+   StyleBox[")",
+    SpanMaxSize->1], "=", 
+   StyleBox["t", "TI"], "-", 
+   FractionBox["1", "2"]}]], "InlineFormula",ExpressionUUID->
+  "0f5eef81-0771-4fab-9bf3-4982d91d5d1d"],
+ ". To add an edge, integrate over its starting point ",
+ Cell[BoxData[
+  StyleBox["u", "TI"]], "InlineFormula",ExpressionUUID->
+  "c61c58f9-496b-4ffe-9cf5-be50fef9a66a"],
+ ". Its separation from ",
+ Cell[BoxData[
+  StyleBox["t", "TI"]], "InlineFormula",ExpressionUUID->
+  "c6f53b95-9806-4dc0-a90c-c5a17f818908"],
+ " is ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["t", "TI"], "-", 
+   StyleBox["u", "TI"]}]], "InlineFormula",ExpressionUUID->
+  "b740b875-ffb6-4e9f-9c98-0c970f76b57a"],
+ " for ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["u", "TI"], "<", 
+   StyleBox["t", "TI"]}]], "InlineFormula",ExpressionUUID->
+  "10fd3a50-27d7-4572-91e9-bc83de3781f4"],
+ " and ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["t", "TI"], "-", 
+   StyleBox["u", "TI"], "+", "1"}]], "InlineFormula",ExpressionUUID->
+  "46b39314-9117-4fe6-9fa1-eb0674c394d6"],
+ " for ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["u", "TI"], ">", 
+   StyleBox["t", "TI"]}]], "InlineFormula",ExpressionUUID->
+  "3ae21329-22fd-43a6-8f30-80e07b6b1f2d"],
+ ". This gives two polynomial integrals for each new path kernel."
+}], "Text",ExpressionUUID->"815594c5-61ea-4e4f-8e6b-2b8e9041d091"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"addEdge", "[", 
+     RowBox[{"polynomial_", ",", " ", "t_Symbol"}], "]"}], " ", ":=", " ", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"u", ",", " ", "lower", ",", " ", "upper"}], "}"}], ",", "\n", 
+      "  ", 
+      RowBox[{
+       RowBox[{"lower", " ", "=", " ", 
+        RowBox[{"Integrate", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"polynomial", " ", "/.", " ", 
+             RowBox[{"t", " ", "->", " ", "u"}]}], ")"}], " ", 
+           RowBox[{"(", 
+            RowBox[{"t", " ", "-", " ", "u", " ", "-", " ", 
+             RowBox[{"1", "/", "2"}]}], ")"}]}], ",", " ", "u"}], "]"}]}], ";",
+        "\n", "  ", 
+       RowBox[{"upper", " ", "=", " ", 
+        RowBox[{"Integrate", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"polynomial", " ", "/.", " ", 
+             RowBox[{"t", " ", "->", " ", "u"}]}], ")"}], " ", 
+           RowBox[{"(", 
+            RowBox[{"t", " ", "-", " ", "u", " ", "+", " ", 
+             RowBox[{"1", "/", "2"}]}], ")"}]}], ",", " ", "u"}], "]"}]}], ";",
+        "\n", "  ", 
+       RowBox[{"Expand", "[", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"lower", " ", "/.", " ", 
+           RowBox[{"u", " ", "->", " ", "t"}]}], ")"}], " ", "-", " ", 
+         RowBox[{"(", 
+          RowBox[{"lower", " ", "/.", " ", 
+           RowBox[{"u", " ", "->", " ", "0"}]}], ")"}], " ", "+", "\n", 
+         "    ", 
+         RowBox[{"(", 
+          RowBox[{"upper", " ", "/.", " ", 
+           RowBox[{"u", " ", "->", " ", "1"}]}], ")"}], " ", "-", " ", 
+         RowBox[{"(", 
+          RowBox[{"upper", " ", "/.", " ", 
+           RowBox[{"u", " ", "->", " ", "t"}]}], ")"}]}], "]"}]}]}], "]"}]}], 
+   ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"cutKernels", " ", "=", " ", 
+   RowBox[{"NestList", "[", 
+    RowBox[{
+     RowBox[{"polynomial", " ", "|->", " ", 
+      RowBox[{"addEdge", "[", 
+       RowBox[{"polynomial", ",", " ", "t"}], "]"}]}], ",", " ", 
+     RowBox[{"t", " ", "-", " ", 
+      RowBox[{"1", "/", "2"}]}], ",", " ", "5"}], "]"}]}], ";"}], "\n", 
+ RowBox[{"cutKernels", "[", 
+  RowBox[{"[", "2", "]"}], "]"}]}], "Input",
+ CellLabel->"In[2]:= ",ExpressionUUID->"77ce6f3e-3d3a-4fb9-9c7a-5af88a913b77"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"-", 
+   FractionBox["1", "12"]}], "+", 
+  FractionBox["t", "2"], "-", 
+  FractionBox[
+   SuperscriptBox["t", "2"], "2"]}]], "Output",
+ CellLabel->"Out[2]= ",ExpressionUUID->"93da28a4-20c5-4437-89c5-a19e67c44772"]
+}, Open  ]],
+
+Cell[TextData[{
+ "For ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["k", "TI"], "\[GreaterEqual]", "2"}]], "InlineFormula",
+  ExpressionUUID->"2a16a1ba-1359-4068-9002-c00b26fc041d"],
+ " the two endpoint values of ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["b", "TI"], 
+   StyleBox["k", "TI"]]], "InlineFormula",ExpressionUUID->
+  "ca44576a-33eb-4ecc-8617-56fcc3ac9e87"],
+ " agree because the last edge has the same periodic kernel at ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["t", "TI"], "=", "0"}]], "InlineFormula",ExpressionUUID->
+  "2fdee140-16c3-4027-adda-e5cd5a6347db"],
+ " and ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["t", "TI"], "=", "1"}]], "InlineFormula",ExpressionUUID->
+  "427fbf88-6671-4354-8e74-b0191f23f61f"],
+ " for every ",
+ Cell[BoxData[
+  RowBox[{"0", "<", 
+   StyleBox["u", "TI"], "<", "1"}]], "InlineFormula",ExpressionUUID->
+  "9d581b3d-e91e-41be-9fba-af975c69cef6"],
+ ". The plot shows a jump in the values of ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["b", "TI"], "1"]], "InlineFormula",ExpressionUUID->
+  "2e9f39a2-c8f3-46c2-80ae-db7dea599028"],
+ ". To see what happens to that jump under integration, compare the endpoint \
+values of successive derivatives of each polynomial, starting with derivative \
+order zero."
+}], "Text",ExpressionUUID->"b4a84b47-ef7d-451a-b1ab-c7577a5d0a3a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Table", "[", "\n", "  ", 
+  RowBox[{
+   RowBox[{"With", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"derivative", " ", "=", " ", 
+       RowBox[{"D", "[", 
+        RowBox[{
+         RowBox[{"cutKernels", "[", 
+          RowBox[{"[", "k", "]"}], "]"}], ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"t", ",", " ", "j"}], "}"}]}], "]"}]}], "}"}], ",", "\n", 
+     "    ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"derivative", " ", "/.", " ", 
+        RowBox[{"t", " ", "->", " ", "0"}]}], ")"}], " ", "-", " ", 
+      RowBox[{"(", 
+       RowBox[{"derivative", " ", "/.", " ", 
+        RowBox[{"t", " ", "->", " ", "1"}]}], ")"}]}]}], "]"}], ",", "\n", 
+   "  ", 
+   RowBox[{"{", 
+    RowBox[{"k", ",", " ", "1", ",", " ", "6"}], "}"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", " ", "0", ",", " ", 
+     RowBox[{"k", " ", "-", " ", "1"}]}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[3]:= ",ExpressionUUID->"11ccc680-b647-4a79-b27e-43ecc65fe9ee"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"-", "1"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "1"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "0", ",", 
+     RowBox[{"-", "1"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "0", ",", "0", ",", "1"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "0", ",", "0", ",", "0", ",", 
+     RowBox[{"-", "1"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "0", ",", "0", ",", "0", ",", "0", ",", "1"}], "}"}]}], 
+  "}"}]], "Output",
+ CellLabel->"Out[3]= ",ExpressionUUID->"3607d884-1ec4-41a2-8b90-c5fe7b8b9e22"]
+}, Open  ]],
+
+Cell[TextData[{
+ "For the lengths computed here, each additional edge moves the jump up one \
+derivative. For example, ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["b", "TI"], "2"]], "InlineFormula",ExpressionUUID->
+  "e74bdaff-4e66-4896-bc6c-49e598db2d29"],
+ " is continuous when we identify ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["t", "TI"], "=", "0"}]], "InlineFormula",ExpressionUUID->
+  "daace947-6906-4bcd-bf8b-c39f02faf86b"],
+ " with ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["t", "TI"], "=", "1"}]], "InlineFormula",ExpressionUUID->
+  "2208e8a4-aed2-4190-83eb-c24853ee6bdd"],
+ ", and its first derivative has a jump."
+}], "Text",ExpressionUUID->"f3d9d11e-74ec-48ff-8b3e-8a25c863c0f2"],
+
+Cell["The weights after closing", "Section",ExpressionUUID->"4781b1f0-ce33-4370-95cd-7d2c71a6abe9"],
+
+Cell[TextData[{
+ "For ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["k", "TI"], "\[GreaterEqual]", "2"}]], "InlineFormula",
+  ExpressionUUID->"3af937b3-462b-48cd-a4fc-dd2050453aa9"],
+ " we can close the path using its common endpoint value. Translation \
+invariance makes the integral independent of the choice of common endpoint on \
+",
+ Cell[BoxData[
+  SuperscriptBox[
+   StyleBox["S", "TI"], "1"]], "InlineFormula",ExpressionUUID->
+  "0075a15a-a88b-4921-aac8-0925843f651b"],
+ ", and the circle has total volume one. The resulting weight is ",
+ Cell[BoxData[
+  RowBox[{
+   SubscriptBox[
+    StyleBox["I", "TI"], 
+    StyleBox["k", "TI"]], "=", 
+   SubscriptBox[
+    StyleBox["b", "TI"], 
+    StyleBox["k", "TI"]], 
+   StyleBox["(",
+    SpanMaxSize->1], "0", 
+   StyleBox[")",
+    SpanMaxSize->1]}]], "InlineFormula",ExpressionUUID->
+  "0d09c725-a9fa-4306-ad32-6cf7d54360b6"],
+ ". We compare the exact integrals with the formula ",
+ Cell[BoxData[
+  RowBox[{
+   RowBox[{
+    SubscriptBox[
+     StyleBox["I", "TI"], 
+     StyleBox["k", "TI"]], "=", 
+    SuperscriptBox[
+     RowBox[{
+      StyleBox["(",
+       SpanMaxSize->1], 
+      RowBox[{"-", "1"}], 
+      StyleBox[")",
+       SpanMaxSize->1]}], 
+     RowBox[{
+      StyleBox["k", "TI"], "+", "1"}]], 
+    SubscriptBox[
+     StyleBox["B", "TI"], 
+     StyleBox["k", "TI"]], "/", 
+    StyleBox["k", "TI"]}], "!"}]], "InlineFormula",ExpressionUUID->
+  "929f47d0-401e-4727-8c21-d888d66a5c52"],
+ " from the subsection on circular integrals and Bernoulli numbers in ",
+ StyleBox["Chern-Simons theory on the circle", "TI"],
+ "."
+}], "Text",ExpressionUUID->"b7b44281-6522-41da-83fb-5bf0918c95e6"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"cycleIntegrals", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"Rest", "[", "cutKernels", "]"}], " ", "/.", " ", 
+    RowBox[{"t", " ", "->", " ", "0"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"bernoulliValues", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"-", "1"}], ")"}], "^", 
+       RowBox[{"(", 
+        RowBox[{"k", " ", "+", " ", "1"}], ")"}]}], " ", 
+      RowBox[{
+       RowBox[{"BernoulliB", "[", 
+        RowBox[{"k", ",", " ", "0"}], "]"}], "/", 
+       RowBox[{"k", "!"}]}]}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", " ", "2", ",", " ", "6"}], "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{"cycleIntegrals", ",", " ", 
+   RowBox[{"cycleIntegrals", " ", "===", " ", "bernoulliValues"}]}], 
+  "}"}]}], "Input",
+ CellLabel->"In[4]:= ",ExpressionUUID->"a7cc5e5b-8e75-475a-a147-925eb256a413"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", 
+      FractionBox["1", "12"]}], ",", "0", ",", 
+     FractionBox["1", "720"], ",", "0", ",", 
+     RowBox[{"-", 
+      FractionBox["1", "30240"]}]}], "}"}], ",", "True"}], "}"}]], "Output",
+ CellLabel->"Out[4]= ",ExpressionUUID->"d370b7b6-3994-437f-8f62-a6dff4f1ad7c"]
+}, Open  ]],
+
+Cell[TextData[{
+ "In the two-edge cycle, the two propagators have opposite orientations, so \
+",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["p", "TI"], 
+   StyleBox["(",
+    SpanMaxSize->1], 
+   RowBox[{"0", ",", 
+    StyleBox["u", "TI"]}], 
+   StyleBox[")",
+    SpanMaxSize->1], 
+   StyleBox["p", "TI"], 
+   StyleBox["(",
+    SpanMaxSize->1], 
+   RowBox[{
+    StyleBox["u", "TI"], ",", "0"}], 
+   StyleBox[")",
+    SpanMaxSize->1], "=", "-", 
+   StyleBox["p", "TI"], 
+   SuperscriptBox[
+    RowBox[{
+     StyleBox["(",
+      SpanMaxSize->1], 
+     RowBox[{"0", ",", 
+      StyleBox["u", "TI"]}], 
+     StyleBox[")",
+      SpanMaxSize->1]}], "2"]}]], "InlineFormula",ExpressionUUID->
+  "8fee97b5-4916-4e43-99c3-84987e40e5cb"],
+ ". Integrating gives ",
+ Cell[BoxData[
+  RowBox[{"-", "1", "/", "12"}]], "InlineFormula",ExpressionUUID->
+  "fe2f6207-d0b5-4ea3-95c8-d07fca075df9"],
+ ", the first entry in the list."
+}], "Text",ExpressionUUID->"6e3d84c2-006a-45a7-89fe-77718fc71773"],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "TutorialMoreAboutSection",
+ CellChangeTimes->{{3.843042384656711*^9, 3.843042386024461*^9}},
+ CellID->23220180,ExpressionUUID->"5257eb3e-c622-464d-9014-cc39ccdeadf5"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ChernSimons"]], "paclet:ChernSimons/guide/ChernSimons"},
+   "RefLinkPlain",
+   BaseStyle->{"InlineFormula"}]], "InlineFormula",ExpressionUUID->
+  "ddc882d5-9a53-4255-b1df-8f6034be9a6e"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["HodgeDecompositions"]], 
+    "paclet:ChernSimons/guide/HodgeDecompositions"},
+   "RefLinkPlain",
+   BaseStyle->{"InlineFormula"}]], "InlineFormula",ExpressionUUID->
+  "7feb1580-90e8-4d87-9112-6481a5ee085c"]
+}], "TutorialMoreAbout",ExpressionUUID->"c5095c40-1ac7-40de-a60f-\
+954f36059da9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Related Tech Notes", "RelatedTutorialsSection",
+ CellID->415694126,ExpressionUUID->"b2e45423-8573-455e-a176-5d94c88daeca"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["Which Circle Brackets Survive the Canonical Twist?"]], 
+   "paclet:ChernSimons/tutorial/TheCanonicalIBLAlgebraOfTheCircle"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"d46456a1-bd5e-4b44-9346-3e9924afce6a"]], \
+"RelatedTutorials",ExpressionUUID->"d97e2d9d-0dcc-4000-9a1e-81587ae58994"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"38acdcf9-123b-4203-93d8-59fc1f9c4ab9"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"9e04c779-a98d-4274-b63e-a9437d005a21"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"e5363c95-b3fd-42e2-a6c8-60e1218df4dd"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "991fde72-3054-4dea-97b6-83b389d54674"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"72ab9502-89c9-4b16-9ce4-9a5270f3244a"],
+
+Cell[CellGroupData[{
+
+Cell["Categorization", "CategorizationSection",
+ CellID->1122911449,ExpressionUUID->"92ac9f0b-ee9b-473e-a1b0-116a912bcdd0"],
+
+Cell["Tutorial", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"42f179a2-5985-429e-8a53-eaef0eb8edd1"],
+
+Cell["ChernSimons", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"5ee37782-a9f3-410a-9c77-31ee5fde0f9c"],
+
+Cell["ChernSimons`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"ede4e8bf-a791-499c-bac0-9252a967c621"],
+
+Cell["ChernSimons/tutorial/TheStandardPropagatorOnTheCircle", "Categorization",
+ CellLabel->"URI",ExpressionUUID->"e0a24233-8ce5-44f7-b0c9-631a5f255d4d"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Keywords", "KeywordsSection",
+ CellID->1427428552,ExpressionUUID->"cad3e2f5-97ed-4ec0-b746-8f0b1d4c7db5"],
+
+Cell["circle", "Keywords",
+ CellID->1251852827,ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd"],
+
+Cell["Hodge propagator", "Keywords",
+ CellID->1251852827,ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd"],
+
+Cell["circular graph integrals", "Keywords",
+ CellID->1251852827,ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd"],
+
+Cell["Bernoulli polynomials", "Keywords",
+ CellID->1251852827,ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 771},
+WindowMargins->{{4, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "TheStandardPropagatorOnTheCircle", "context" -> "ChernSimons`",
+     "keywords" -> {
+     "circle", "Hodge propagator", "circular graph integrals", 
+      "Bernoulli polynomials"}, "summary" -> "", "paclet" -> "ChernSimons", 
+    "uri" -> "ChernSimons/tutorial/TheStandardPropagatorOnTheCircle", "type" -> 
+    "Tutorial", "index" -> True, "language" -> "en"}},
+CreateCellID->True,
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "TechNotePageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"d301168b-d1fb-48ec-b587-e40ee4be4221"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 136, 1, 70, "Title",ExpressionUUID->"4ddb5767-1f00-4973-a411-49eacd07850d",
+ CellID->509267359],
+Cell[715, 25, 850, 19, 70, "Text",ExpressionUUID->"95cb0c8f-a372-454b-a28f-67d186ed2865"],
+Cell[1568, 46, 103, 0, 70, "Section",ExpressionUUID->"87e4f822-7dcc-43d9-aa3a-aa31b4dc503d"],
+Cell[1674, 48, 2319, 75, 70, "Text",ExpressionUUID->"bc45bc53-aaae-4094-988d-5793ea69f99a"],
+Cell[CellGroupData[{
+Cell[4018, 127, 1687, 46, 70, "Input",ExpressionUUID->"db63b1b5-de12-45b5-b592-e0f002aba203"],
+Cell[5708, 175, 11277, 238, 70, "Output",ExpressionUUID->"bf8c79f0-18bc-4001-9346-bc2a95b04b2a"]
+}, Open  ]],
+Cell[17000, 416, 105, 0, 70, "Section",ExpressionUUID->"9121ed15-deb3-49c7-9e03-feec0be86d09"],
+Cell[17108, 418, 2179, 70, 70, "Text",ExpressionUUID->"815594c5-61ea-4e4f-8e6b-2b8e9041d091"],
+Cell[CellGroupData[{
+Cell[19312, 492, 2348, 61, 70, "Input",ExpressionUUID->"77ce6f3e-3d3a-4fb9-9c7a-5af88a913b77"],
+Cell[21663, 555, 247, 7, 70, "Output",ExpressionUUID->"93da28a4-20c5-4437-89c5-a19e67c44772"]
+}, Open  ]],
+Cell[21925, 565, 1310, 35, 70, "Text",ExpressionUUID->"b4a84b47-ef7d-451a-b1ab-c7577a5d0a3a"],
+Cell[CellGroupData[{
+Cell[23260, 604, 1000, 27, 70, "Input",ExpressionUUID->"11ccc680-b647-4a79-b27e-43ecc65fe9ee"],
+Cell[24263, 633, 626, 18, 70, "Output",ExpressionUUID->"3607d884-1ec4-41a2-8b90-c5fe7b8b9e22"]
+}, Open  ]],
+Cell[24904, 654, 694, 18, 70, "Text",ExpressionUUID->"f3d9d11e-74ec-48ff-8b3e-8a25c863c0f2"],
+Cell[25601, 674, 99, 0, 70, "Section",ExpressionUUID->"4781b1f0-ce33-4370-95cd-7d2c71a6abe9"],
+Cell[25703, 676, 1639, 51, 70, "Text",ExpressionUUID->"b7b44281-6522-41da-83fb-5bf0918c95e6"],
+Cell[CellGroupData[{
+Cell[27367, 731, 933, 26, 70, "Input",ExpressionUUID->"a7cc5e5b-8e75-475a-a147-925eb256a413"],
+Cell[28303, 759, 357, 10, 70, "Output",ExpressionUUID->"d370b7b6-3994-437f-8f62-a6dff4f1ad7c"]
+}, Open  ]],
+Cell[28675, 772, 972, 34, 70, "Text",ExpressionUUID->"6e3d84c2-006a-45a7-89fe-77718fc71773"],
+Cell[CellGroupData[{
+Cell[29672, 810, 190, 2, 70, "TutorialMoreAboutSection",ExpressionUUID->"5257eb3e-c622-464d-9014-cc39ccdeadf5",
+ CellID->23220180],
+Cell[29865, 814, 634, 18, 70, "TutorialMoreAbout",ExpressionUUID->"c5095c40-1ac7-40de-a60f-954f36059da9"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[30536, 837, 128, 1, 70, "RelatedTutorialsSection",ExpressionUUID->"b2e45423-8573-455e-a176-5d94c88daeca",
+ CellID->415694126],
+Cell[30667, 840, 399, 9, 70, "RelatedTutorials",ExpressionUUID->"d97e2d9d-0dcc-4000-9a1e-81587ae58994"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[31115, 855, 110, 1, 70, "MetadataSection",ExpressionUUID->"38acdcf9-123b-4203-93d8-59fc1f9c4ab9",
+ CellID->311882160],
+Cell[31228, 858, 476, 12, 70, "History",ExpressionUUID->"72ab9502-89c9-4b16-9ce4-9a5270f3244a",
+ CellID->341476719],
+Cell[CellGroupData[{
+Cell[31729, 874, 123, 1, 70, "CategorizationSection",ExpressionUUID->"92ac9f0b-ee9b-473e-a1b0-116a912bcdd0",
+ CellID->1122911449],
+Cell[31855, 877, 136, 2, 70, "Categorization",ExpressionUUID->"42f179a2-5985-429e-8a53-eaef0eb8edd1",
+ CellID->686433507],
+Cell[31994, 881, 139, 2, 70, "Categorization",ExpressionUUID->"5ee37782-a9f3-410a-9c77-31ee5fde0f9c",
+ CellID->605800465],
+Cell[32136, 885, 136, 2, 70, "Categorization",ExpressionUUID->"ede4e8bf-a791-499c-bac0-9252a967c621",
+ CellID->468444828],
+Cell[32275, 889, 153, 1, 70, "Categorization",ExpressionUUID->"e0a24233-8ce5-44f7-b0c9-631a5f255d4d"]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[32465, 895, 111, 1, 70, "KeywordsSection",ExpressionUUID->"cad3e2f5-97ed-4ec0-b746-8f0b1d4c7db5",
+ CellID->1427428552],
+Cell[32579, 898, 102, 1, 70, "Keywords",ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd",
+ CellID->1251852827],
+Cell[32684, 901, 112, 1, 70, "Keywords",ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd",
+ CellID->1251852827],
+Cell[32799, 904, 120, 1, 70, "Keywords",ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd",
+ CellID->1251852827],
+Cell[32922, 907, 117, 1, 70, "Keywords",ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd",
+ CellID->1251852827]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

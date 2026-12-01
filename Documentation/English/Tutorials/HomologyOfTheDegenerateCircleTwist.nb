@@ -1,0 +1,874 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     31197,        865]
+NotebookOptionsPosition[     25599,        760]
+NotebookOutlinePosition[     26549,        789]
+CellTagsIndexPosition[     26506,        786]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["A Homology Class in the Degenerate Circle Twist", "Title",
+ CellID->509267359,ExpressionUUID->"4ddb5767-1f00-4973-a411-49eacd07850d"],
+
+Cell[TextData[{
+ "Does the circle twist with ",
+ Cell[BoxData[
+  RowBox[{
+   SubscriptBox[
+    StyleBox["m", "TI"], 
+    RowBox[{"1", ",", "0"}]], "=", 
+   StyleBox["x", "TI"], 
+   StyleBox["y", "TI"], 
+   StyleBox["x", "TI"], 
+   SuperscriptBox[
+    StyleBox["y", "TI"], "2"]}]], "InlineFormula",ExpressionUUID->
+  "5d296b2f-0f7b-4694-b7bf-6b2cf3308f16"],
+ " have a nonzero homology class represented by a word with three ",
+ Cell[BoxData[
+  StyleBox["x", "TI"]], "InlineFormula",ExpressionUUID->
+  "ec4c7fd4-3caa-40f0-a8c1-458ae955bc02"],
+ "'s? We compute the cycles and boundaries among words with three ",
+ Cell[BoxData[
+  StyleBox["x", "TI"]], "InlineFormula",ExpressionUUID->
+  "9fffbf9d-b732-444b-8c2a-50860f892692"],
+ "'s and six ",
+ Cell[BoxData[
+  StyleBox["y", "TI"]], "InlineFormula",ExpressionUUID->
+  "59392f71-2002-4f7e-8421-ec3c0762f90c"],
+ "'s, and test the word ",
+ Cell[BoxData[
+  SuperscriptBox[
+   RowBox[{
+    StyleBox["(",
+     SpanMaxSize->1], 
+    RowBox[{
+     StyleBox["x", "TI"], 
+     SuperscriptBox[
+      StyleBox["y", "TI"], "2"]}], 
+    StyleBox[")",
+     SpanMaxSize->1]}], "3"]], "InlineFormula",ExpressionUUID->
+  "35f45b21-c092-4289-b60f-670fce889ed1"],
+ ". The earlier research note ",
+ StyleBox["The degenerate stratum of the circle IBL algebra", "TI"],
+ " computes the homology for zero or one ",
+ Cell[BoxData[
+  StyleBox["x", "TI"]], "InlineFormula",ExpressionUUID->
+  "bf5ea545-7c99-49b9-8245-933597a02783"],
+ " in its main theorem and leaves the higher degrees open. We use its \
+specialization ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["h", "TI"], "=", "0"}]], "InlineFormula",ExpressionUUID->
+  "22b72a14-91b2-4f4c-ab0f-fd69e95f1aed"],
+ " and ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["\[Lambda]", "TI"], "=", "1"}]], "InlineFormula",ExpressionUUID->
+  "b592d160-99eb-4e29-96bd-70dafd28b7f5"],
+ ", with the other Maurer-Cartan components set to zero. The source is ",
+ Cell["Research/Artifacts/DegenerateHomology_261019.tex", "InlineCode",
+  ExpressionUUID->"a41491e2-8437-4be3-8188-8ecec6a1130e"],
+ " in the circle paper repository."
+}], "Text",ExpressionUUID->"678c8dec-722d-40a9-a823-0fe5f3ef3f31"],
+
+Cell["The two maps that determine the answer", "Section",ExpressionUUID->"de1f58ec-125c-472b-b3a4-e2e3da351a25"],
+
+Cell[TextData[{
+ "Use the circle alphabet with bar degrees ",
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     StyleBox["x", "TI"]},
+    "Abs"], "=", "-", "1"}]], "InlineFormula",ExpressionUUID->
+  "96c3fabc-8d6d-4907-bcf5-9b41a4d286be"],
+ " and ",
+ Cell[BoxData[
+  RowBox[{
+   TemplateBox[{
+     StyleBox["y", "TI"]},
+    "Abs"], "=", "0"}]], "InlineFormula",ExpressionUUID->
+  "47f43e7d-e1cb-4d99-946f-e5930887d0b5"],
+ " and pairing ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["\[LeftAngleBracket]",
+    SpanMaxSize->1], 
+   RowBox[{
+    StyleBox["x", "TI"], ",", 
+    StyleBox["y", "TI"]}], "\[VeryThinSpace]", 
+   StyleBox["\[RightAngleBracket]",
+    SpanMaxSize->1], "=", "1"}]], "InlineFormula",ExpressionUUID->
+  "e002c42e-ec80-49b9-b4ed-029e56c21d0b"],
+ ". The twist has no ",
+ Cell[BoxData[
+  RowBox[{
+   SuperscriptBox[
+    StyleBox["x", "TI"], "2"], 
+   StyleBox["y", "TI"]}]], "InlineFormula",ExpressionUUID->
+  "4a6d1880-8367-45c6-a8d9-065d8307a1f1"],
+ " term, so its coefficient ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["c", "TI"], 
+   RowBox[{"0", ",", "1"}]]], "InlineFormula",ExpressionUUID->
+  "5f598624-034b-43d1-b245-87c5e4bd1cd2"],
+ " vanishes. The paclet checks the Maurer-Cartan equation before we use the \
+twisted differential."
+}], "Text",ExpressionUUID->"e5747357-a900-4cba-940a-c5058912452f"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"pairing", " ", "=", " ", 
+   RowBox[{"GradedPairing", "[", 
+    RowBox[{
+     RowBox[{"<|", 
+      RowBox[{
+       RowBox[{"x", " ", "->", " ", 
+        RowBox[{"-", "1"}]}], ",", " ", 
+       RowBox[{"y", " ", "->", " ", "0"}]}], "|>"}], ",", " ", 
+     RowBox[{"<|", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"x", ",", " ", "y"}], "}"}], " ", "->", " ", "1"}], "|>"}]}], 
+    "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"m", " ", "=", " ", 
+   RowBox[{"MaurerCartanElement", "[", 
+    RowBox[{
+     RowBox[{"CyclicWord", "[", 
+      RowBox[{"{", 
+       RowBox[{
+       "x", ",", " ", "y", ",", " ", "x", ",", " ", "y", ",", " ", "y"}], 
+       "}"}], "]"}], ",", " ", "pairing"}], "]"}]}], ";"}], "\n", 
+ RowBox[{"RelationsQ", "[", "m", "]"}]}], "Input",
+ CellLabel->"In[1]:= ",ExpressionUUID->"840a1b6f-2724-4b95-a45a-ef648b5d4859"],
+
+Cell[BoxData["True"], "Output",
+ CellLabel->"Out[1]= ",ExpressionUUID->"500de492-dcf4-4076-9398-ca7518ddf10e"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Write ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["C", "TI"], 
+   RowBox[{
+    StyleBox["a", "TI"], ",", 
+    StyleBox["b", "TI"]}]]], "InlineFormula",ExpressionUUID->
+  "015d3b46-5236-430b-8db2-d0becd0ccb92"],
+ " for the space of cyclic words with ",
+ Cell[BoxData[
+  StyleBox["a", "TI"]], "InlineFormula",ExpressionUUID->
+  "f97fa103-4d8d-4f73-b2d0-0ecf4cac1c39"],
+ " copies of ",
+ Cell[BoxData[
+  StyleBox["x", "TI"]], "InlineFormula",ExpressionUUID->
+  "d83e8d62-5a5c-4d30-99fa-fa6d2eebf3b2"],
+ " and ",
+ Cell[BoxData[
+  StyleBox["b", "TI"]], "InlineFormula",ExpressionUUID->
+  "0be8af8d-a2d8-450e-aa02-4afa7e3d8a3c"],
+ " copies of ",
+ Cell[BoxData[
+  StyleBox["y", "TI"]], "InlineFormula",ExpressionUUID->
+  "0e7afc49-2df2-4248-9bf4-d38918114cd3"],
+ ". The differential brackets with ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["x", "TI"], 
+   StyleBox["y", "TI"], 
+   StyleBox["x", "TI"], 
+   SuperscriptBox[
+    StyleBox["y", "TI"], "2"]}]], "InlineFormula",ExpressionUUID->
+  "dad6a13d-656f-4fb8-a1ff-d8ebe26160bc"],
+ " and removes one ",
+ Cell[BoxData[
+  StyleBox["x", "TI"]], "InlineFormula",ExpressionUUID->
+  "98a83174-c915-4b63-bb41-0998ead40100"],
+ " and one ",
+ Cell[BoxData[
+  StyleBox["y", "TI"]], "InlineFormula",ExpressionUUID->
+  "b5bb00e1-8142-4613-b1af-472302bbdb14"],
+ ", so it sends ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["C", "TI"], 
+   RowBox[{
+    StyleBox["a", "TI"], ",", 
+    StyleBox["b", "TI"]}]]], "InlineFormula",ExpressionUUID->
+  "db015da0-89d4-4376-95d0-9d135473dbcb"],
+ " to ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["C", "TI"], 
+   RowBox[{
+    RowBox[{
+     StyleBox["a", "TI"], "+", "1"}], ",", 
+    RowBox[{
+     StyleBox["b", "TI"], "+", "2"}]}]]], "InlineFormula",ExpressionUUID->
+  "c1f69a7c-87a5-4ee2-a88a-b7d23fcf4882"],
+ ". Thus the cycles and boundaries in ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["C", "TI"], 
+   RowBox[{"3", ",", "6"}]]], "InlineFormula",ExpressionUUID->
+  "d1cc4f5c-fb14-4366-bac6-5b32345864b7"],
+ " are determined by the two maps"
+}], "Text",ExpressionUUID->"478c94c6-ed37-4105-9c9c-aec578ea3323"],
+
+Cell[BoxData[
+ PaneBox[
+  RowBox[{
+   RowBox[{
+    SubscriptBox[
+     StyleBox["C", "TI"], 
+     RowBox[{"2", ",", "4"}]], 
+    UnderoverscriptBox["\[LongRightArrow]", "", "\[PartialD]"], 
+    SubscriptBox[
+     StyleBox["C", "TI"], 
+     RowBox[{"3", ",", "6"}]], 
+    UnderoverscriptBox["\[LongRightArrow]", "", "\[PartialD]"], 
+    SubscriptBox[
+     StyleBox["C", "TI"], 
+     RowBox[{"4", ",", "8"}]]}], "."}],
+  Alignment->Center,
+  ImageSize->Full]], "DisplayFormula",ExpressionUUID->"db7064a1-3a91-4d7c-\
+95c3-15a31bc9d055"],
+
+Cell[TextData[{
+ "Every possible primitive of a class in ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["C", "TI"], 
+   RowBox[{"3", ",", "6"}]]], "InlineFormula",ExpressionUUID->
+  "8725e2ba-e6da-484a-8875-980aa8a363b7"],
+ " contributes through its ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["C", "TI"], 
+   RowBox[{"2", ",", "4"}]]], "InlineFormula",ExpressionUUID->
+  "1c01c053-2d5a-4176-aa8e-b8775a974f9b"],
+ " component, even in the word-length completion."
+}], "Text",ExpressionUUID->"ee774923-3e2a-4b83-9802-1412a17f6215"],
+
+Cell[TextData[{
+ "To list a basis of ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["C", "TI"], 
+   RowBox[{
+    StyleBox["a", "TI"], ",", 
+    StyleBox["b", "TI"]}]]], "InlineFormula",ExpressionUUID->
+  "c40948d4-100e-4039-88d8-3e0f743e13ce"],
+ ", choose the positions of the ",
+ Cell[BoxData[
+  StyleBox["x", "TI"]], "InlineFormula",ExpressionUUID->
+  "3fbc6bd7-f4d4-4f74-98ec-6d311f2f6b6e"],
+ "'s and fill the other positions with ",
+ Cell[BoxData[
+  StyleBox["y", "TI"]], "InlineFormula",ExpressionUUID->
+  "856d116e-6018-4fb0-9580-e50b513d209e"],
+ "'s. ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["CyclicWord"]], "paclet:ChernSimons/ref/CyclicWord", 
+    "ChernSimons Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFormula"]], "InlineFormula",ExpressionUUID->
+  "7646d159-6389-469c-8d93-80960dc146e4"],
+ " chooses one representative of each cyclic orbit with the appropriate sign. \
+We discard zero words and retain one representative of each remaining orbit, \
+up to sign."
+}], "Text",ExpressionUUID->"3b481859-0e90-4449-acd3-c75796e88b16"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"wordBasis", "[", 
+     RowBox[{"a_Integer", ",", " ", "b_Integer"}], "]"}], " ", ":=", " ", 
+    RowBox[{
+     RowBox[{"wordBasis", "[", 
+      RowBox[{"a", ",", " ", "b"}], "]"}], " ", "=", "\n", "  ", 
+     RowBox[{"If", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"Min", "[", 
+          RowBox[{"a", ",", " ", "b"}], "]"}], " ", "<", " ", "0"}], " ", "||",
+         " ", 
+        RowBox[{
+         RowBox[{"a", " ", "+", " ", "b"}], " ", "==", " ", "0"}]}], ",", " ", 
+       RowBox[{"{", "}"}], ",", "\n", "    ", 
+       RowBox[{"DeleteDuplicates", "[", "\n", "      ", 
+        RowBox[{
+         RowBox[{"Cases", "[", 
+          RowBox[{
+           RowBox[{"Map", "[", 
+            RowBox[{
+             RowBox[{"positions", " ", "|->", " ", 
+              RowBox[{"CyclicWord", "[", "\n", "          ", 
+               RowBox[{
+                RowBox[{"ReplacePart", "[", 
+                 RowBox[{
+                  RowBox[{"ConstantArray", "[", 
+                   RowBox[{"y", ",", " ", 
+                    RowBox[{"a", " ", "+", " ", "b"}]}], "]"}], ",", " ", 
+                  RowBox[{"Thread", "[", 
+                   RowBox[{"positions", " ", "->", " ", "x"}], "]"}]}], "]"}],
+                 ",", " ", "pairing"}], "]"}]}], ",", "\n", "        ", 
+             RowBox[{"Subsets", "[", 
+              RowBox[{
+               RowBox[{"Range", "[", 
+                RowBox[{"a", " ", "+", " ", "b"}], "]"}], ",", " ", 
+               RowBox[{"{", "a", "}"}]}], "]"}]}], "]"}], ",", " ", 
+           RowBox[{"_CyclicWord", " ", "|", " ", 
+            RowBox[{"Times", "[", 
+             RowBox[{"_", ",", " ", "_CyclicWord"}], "]"}]}]}], "]"}], " ", "/.",
+          "\n", "      ", 
+         RowBox[{
+          RowBox[{"Times", "[", 
+           RowBox[{"_", ",", " ", "word_CyclicWord"}], "]"}], " ", ":>", " ", 
+          "word"}]}], "]"}]}], "]"}]}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"previous", " ", "=", " ", 
+   RowBox[{"wordBasis", "[", 
+    RowBox[{"2", ",", " ", "4"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"current", " ", "=", " ", 
+   RowBox[{"wordBasis", "[", 
+    RowBox[{"3", ",", " ", "6"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"following", " ", "=", " ", 
+   RowBox[{"wordBasis", "[", 
+    RowBox[{"4", ",", " ", "8"}], "]"}]}], ";"}], "\n", 
+ RowBox[{"Length", " ", "/@", " ", 
+  RowBox[{"{", 
+   RowBox[{"previous", ",", " ", "current", ",", " ", "following"}], 
+   "}"}]}]}], "Input",
+ CellLabel->"In[2]:= ",ExpressionUUID->"4f4fb67d-a61d-424a-82ef-1d374f430339"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"2", ",", "10", ",", "42"}], "}"}]], "Output",
+ CellLabel->"Out[2]= ",ExpressionUUID->"466c273d-ac78-432d-98a4-8a391797e119"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Each matrix column is the differential of one domain basis word, expressed \
+in the codomain basis. The nullity of the outgoing matrix counts cycles, and \
+the rank of the incoming matrix counts boundaries. We check that the product \
+of the two matrices is zero and subtract the two ranks from the dimension of ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["C", "TI"], 
+   RowBox[{"3", ",", "6"}]]], "InlineFormula",ExpressionUUID->
+  "4ed12c4b-3d12-4fe3-ac57-eb439029ad8d"],
+ "."
+}], "Text",ExpressionUUID->"9cf3b526-fe4e-4ea0-aca4-6bbb1c9d21fb"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"coordinates", "[", 
+     RowBox[{"expression_", ",", " ", "basis_List"}], "]"}], " ", ":=", " ", 
+    RowBox[{"With", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"polynomial", " ", "=", " ", 
+        RowBox[{"Expand", "[", "expression", "]"}]}], "}"}], ",", "\n", "  ", 
+      
+      RowBox[{"Map", "[", 
+       RowBox[{
+        RowBox[{"word", " ", "|->", " ", 
+         RowBox[{"Coefficient", "[", 
+          RowBox[{"polynomial", ",", " ", "word"}], "]"}]}], ",", " ", 
+        "basis"}], "]"}]}], "]"}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"differentialMatrix", "[", 
+     RowBox[{"domain_List", ",", " ", "codomain_List"}], "]"}], " ", ":=", 
+    "\n", "  ", 
+    RowBox[{"If", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"domain", " ", "===", " ", 
+        RowBox[{"{", "}"}]}], " ", "||", " ", 
+       RowBox[{"codomain", " ", "===", " ", 
+        RowBox[{"{", "}"}]}]}], ",", " ", 
+      RowBox[{"{", "}"}], ",", "\n", "    ", 
+      RowBox[{"Transpose", "[", 
+       RowBox[{"Map", "[", 
+        RowBox[{
+         RowBox[{"word", " ", "|->", " ", 
+          RowBox[{"coordinates", "[", 
+           RowBox[{
+            RowBox[{"TwistedDifferential", "[", 
+             RowBox[{"m", ",", " ", "word"}], "]"}], ",", " ", "codomain"}], 
+           "]"}]}], ",", " ", "domain"}], "]"}], "]"}]}], "]"}]}], ";"}], 
+  "\n"}], "\n", 
+ RowBox[{
+  RowBox[{"incoming", " ", "=", " ", 
+   RowBox[{"differentialMatrix", "[", 
+    RowBox[{"previous", ",", " ", "current"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"outgoing", " ", "=", " ", 
+   RowBox[{"differentialMatrix", "[", 
+    RowBox[{"current", ",", " ", "following"}], "]"}]}], ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"MatrixRank", "[", "incoming", "]"}], ",", " ", 
+   RowBox[{"MatrixRank", "[", "outgoing", "]"}], ",", "\n", " ", 
+   RowBox[{
+    RowBox[{"outgoing", " ", ".", " ", "incoming"}], " ", "===", " ", 
+    RowBox[{"ConstantArray", "[", 
+     RowBox[{"0", ",", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Length", "[", "following", "]"}], ",", " ", 
+        RowBox[{"Length", "[", "previous", "]"}]}], "}"}]}], "]"}]}], ",", 
+   "\n", " ", 
+   RowBox[{
+    RowBox[{"Length", "[", "current", "]"}], " ", "-", " ", 
+    RowBox[{"MatrixRank", "[", "incoming", "]"}], " ", "-", " ", 
+    RowBox[{"MatrixRank", "[", "outgoing", "]"}]}]}], "}"}]}], "Input",
+ CellLabel->"In[3]:= ",ExpressionUUID->"e6bf939f-a289-465e-8e73-d9fe789e6106"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"2", ",", "7", ",", "True", ",", "1"}], "}"}]], "Output",
+ CellLabel->"Out[3]= ",ExpressionUUID->"d901e06e-2d25-4064-850c-50f7757d8c4b"]
+}, Open  ]],
+
+Cell["Find a representative", "Section",ExpressionUUID->"223fc877-0aae-46b4-ba29-7a430f50cb8e"],
+
+Cell[TextData[{
+ "The three-dimensional kernel contains a two-dimensional space of \
+boundaries. To test ",
+ Cell[BoxData[
+  SuperscriptBox[
+   RowBox[{
+    StyleBox["(",
+     SpanMaxSize->1], 
+    RowBox[{
+     StyleBox["x", "TI"], 
+     SuperscriptBox[
+      StyleBox["y", "TI"], "2"]}], 
+    StyleBox[")",
+     SpanMaxSize->1]}], "3"]], "InlineFormula",ExpressionUUID->
+  "243f44e1-346d-462d-9332-2b985fcb658c"],
+ ", check that it is closed, then place its coordinate column beside the \
+incoming columns. The rank increases precisely when the column lies outside \
+the space of boundaries."
+}], "Text",ExpressionUUID->"78847556-4362-45a7-8787-cfafe9f0e1f6"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"representative", " ", "=", " ", 
+   RowBox[{"CyclicWord", "[", 
+    RowBox[{
+     RowBox[{"Flatten", "[", 
+      RowBox[{"ConstantArray", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"x", ",", " ", "y", ",", " ", "y"}], "}"}], ",", " ", "3"}], 
+       "]"}], "]"}], ",", " ", "pairing"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"withRepresentative", " ", "=", " ", 
+   RowBox[{"Join", "[", 
+    RowBox[{"incoming", ",", " ", 
+     RowBox[{"Transpose", "[", 
+      RowBox[{"{", 
+       RowBox[{"coordinates", "[", 
+        RowBox[{"representative", ",", " ", "current"}], "]"}], "}"}], "]"}], 
+     ",", " ", "2"}], "]"}]}], ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"TwistedDifferential", "[", 
+     RowBox[{"m", ",", " ", "representative"}], "]"}], " ", "===", " ", "0"}],
+    ",", " ", 
+   RowBox[{"MatrixRank", "[", "withRepresentative", "]"}]}], "}"}]}], "Input",\
+
+ CellLabel->"In[4]:= ",ExpressionUUID->"4103a435-7a6d-4ad5-a229-54b8b0311c25"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "3"}], "}"}]], "Output",
+ CellLabel->"Out[4]= ",ExpressionUUID->"7be0a4a0-5264-4293-8033-5726f254ed88"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Thus ",
+ Cell[BoxData[
+  SuperscriptBox[
+   RowBox[{
+    StyleBox["(",
+     SpanMaxSize->1], 
+    RowBox[{
+     StyleBox["x", "TI"], 
+     SuperscriptBox[
+      StyleBox["y", "TI"], "2"]}], 
+    StyleBox[")",
+     SpanMaxSize->1]}], "3"]], "InlineFormula",ExpressionUUID->
+  "13193f9d-a7ba-442b-9485-3e053cf20753"],
+ " generates the one-dimensional homology in ",
+ Cell[BoxData[
+  SubscriptBox[
+   StyleBox["C", "TI"], 
+   RowBox[{"3", ",", "6"}]]], "InlineFormula",ExpressionUUID->
+  "dd9aa147-81a7-4b0d-965b-bda1ea7bb712"],
+ "."
+}], "Text",ExpressionUUID->"4ccfb089-4e04-423a-b0b9-9dc5977be582"],
+
+Cell["Check the neighboring letter counts", "Section",ExpressionUUID->"558ee5ee-42b4-4d96-82d5-466df1c99019"],
+
+Cell[TextData[{
+ "We can repeat the computation with two or three ",
+ Cell[BoxData[
+  StyleBox["x", "TI"]], "InlineFormula",ExpressionUUID->
+  "e5ed2ee9-0c48-4f41-98df-259081c72410"],
+ "'s and with zero through eight ",
+ Cell[BoxData[
+  StyleBox["y", "TI"]], "InlineFormula",ExpressionUUID->
+  "e89d51e7-d183-4a09-9ebd-57e6e2bc216c"],
+ "'s. Each entry uses the complete incoming and outgoing spaces for its \
+counts. The rows below correspond to two and three ",
+ Cell[BoxData[
+  StyleBox["x", "TI"]], "InlineFormula",ExpressionUUID->
+  "fdd457b6-f14f-43f0-b3c5-a3a2f6ed6b2d"],
+ "'s, and the columns run from zero to eight ",
+ Cell[BoxData[
+  StyleBox["y", "TI"]], "InlineFormula",ExpressionUUID->
+  "ef30f4f1-f188-494d-ba7c-832b18dc0624"],
+ "'s."
+}], "Text",ExpressionUUID->"fd3620ba-6425-4d09-8b65-27ce2cdde1d8"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"matrixRank", "[", "matrix_List", "]"}], " ", ":=", " ", 
+    RowBox[{"If", "[", 
+     RowBox[{
+      RowBox[{"matrix", " ", "===", " ", 
+       RowBox[{"{", "}"}]}], ",", " ", "0", ",", " ", 
+      RowBox[{"MatrixRank", "[", "matrix", "]"}]}], "]"}]}], ";"}], "\n"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"homologyDimension", "[", 
+     RowBox[{"a_Integer", ",", " ", "b_Integer"}], "]"}], " ", ":=", " ", 
+    RowBox[{"With", "[", "\n", "  ", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"previous", " ", "=", " ", 
+         RowBox[{"wordBasis", "[", 
+          RowBox[{
+           RowBox[{"a", " ", "-", " ", "1"}], ",", " ", 
+           RowBox[{"b", " ", "-", " ", "2"}]}], "]"}]}], ",", " ", 
+        RowBox[{"current", " ", "=", " ", 
+         RowBox[{"wordBasis", "[", 
+          RowBox[{"a", ",", " ", "b"}], "]"}]}], ",", "\n", "   ", 
+        RowBox[{"following", " ", "=", " ", 
+         RowBox[{"wordBasis", "[", 
+          RowBox[{
+           RowBox[{"a", " ", "+", " ", "1"}], ",", " ", 
+           RowBox[{"b", " ", "+", " ", "2"}]}], "]"}]}]}], "}"}], ",", "\n", 
+      "  ", 
+      RowBox[{
+       RowBox[{"Length", "[", "current", "]"}], " ", "-", " ", 
+       RowBox[{"matrixRank", "[", 
+        RowBox[{"differentialMatrix", "[", 
+         RowBox[{"previous", ",", " ", "current"}], "]"}], "]"}], " ", "-", 
+       "\n", "    ", 
+       RowBox[{"matrixRank", "[", 
+        RowBox[{"differentialMatrix", "[", 
+         RowBox[{"current", ",", " ", "following"}], "]"}], "]"}]}]}], 
+     "]"}]}], ";"}], "\n"}], "\n", 
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"homologyDimension", "[", 
+    RowBox[{"a", ",", " ", "b"}], "]"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"a", ",", " ", "2", ",", " ", "3"}], "}"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"b", ",", " ", "0", ",", " ", "8"}], "}"}]}], "]"}]}], "Input",
+ CellLabel->"In[5]:= ",ExpressionUUID->"ac6b6ba1-712c-4ffc-8beb-272b96fc100a"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+    "0", ",", "0", ",", "0", ",", "0", ",", "0", ",", "0", ",", "0", ",", "0",
+      ",", "0"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+    "0", ",", "0", ",", "0", ",", "0", ",", "0", ",", "0", ",", "1", ",", "0",
+      ",", "0"}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[5]= ",ExpressionUUID->"b4d39ec8-2113-4759-aa3b-e2141dffa53b"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Among these counts, only ",
+ Cell[BoxData[
+  RowBox[{
+   StyleBox["(",
+    SpanMaxSize->1], 
+   RowBox[{"3", ",", "6"}], 
+   StyleBox[")",
+    SpanMaxSize->1]}]], "InlineFormula",ExpressionUUID->
+  "30bbf1dc-c495-475a-b24b-cd39da6d348d"],
+ " contributes to homology."
+}], "Text",ExpressionUUID->"63183a56-3d69-4d87-9b5c-33b5acfe8a60"],
+
+Cell[CellGroupData[{
+
+Cell["Related Guides", "TutorialMoreAboutSection",
+ CellChangeTimes->{{3.843042384656711*^9, 3.843042386024461*^9}},
+ CellID->23220180,ExpressionUUID->"5257eb3e-c622-464d-9014-cc39ccdeadf5"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ChernSimons"]], "paclet:ChernSimons/guide/ChernSimons"},
+   "RefLinkPlain",
+   BaseStyle->{"InlineFormula"}]], "InlineFormula",ExpressionUUID->
+  "db6417c6-ad86-470a-ad11-08055eca82e0"],
+ " \[FilledVerySmallSquare] ",
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["CanonicalLieBialgebra"]], 
+    "paclet:ChernSimons/guide/CanonicalLieBialgebra"},
+   "RefLinkPlain",
+   BaseStyle->{"InlineFormula"}]], "InlineFormula",ExpressionUUID->
+  "428b6bad-03cf-4a37-a282-a89d6272538f"]
+}], "TutorialMoreAbout",ExpressionUUID->"1599bb27-07ea-4f36-962d-\
+7fdaad2c70cb"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Related Tech Notes", "RelatedTutorialsSection",
+ CellID->415694126,ExpressionUUID->"b2e45423-8573-455e-a176-5d94c88daeca"],
+
+Cell[TextData[Cell[BoxData[
+ TemplateBox[{
+   Cell[
+    TextData["Which Circle Brackets Survive the Canonical Twist?"]], 
+   "paclet:ChernSimons/tutorial/TheCanonicalIBLAlgebraOfTheCircle"},
+  "RefLinkPlain",
+  BaseStyle->{
+   "InlineFormula"}]], \
+"InlineFormula",ExpressionUUID->"569db10e-7f83-4b1c-b504-4fca23823996"]], \
+"RelatedTutorials",ExpressionUUID->"6313240c-08de-4812-ad1a-fdc4a7ddccdc"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",
+ CellID->311882160,ExpressionUUID->"38acdcf9-123b-4203-93d8-59fc1f9c4ab9"],
+
+Cell[TextData[{
+ "New in: ",
+ Cell["XX", "HistoryData",
+  CellTags->"New",ExpressionUUID->"9e04c779-a98d-4274-b63e-a9437d005a21"],
+ " | Modified in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Modified",ExpressionUUID->"e5363c95-b3fd-42e2-a6c8-60e1218df4dd"],
+ " | Obsolete in: ",
+ Cell[" ", "HistoryData",
+  CellTags->"Obsolete",ExpressionUUID->
+  "991fde72-3054-4dea-97b6-83b389d54674"]
+}], "History",
+ CellID->341476719,ExpressionUUID->"72ab9502-89c9-4b16-9ce4-9a5270f3244a"],
+
+Cell[CellGroupData[{
+
+Cell["Categorization", "CategorizationSection",
+ CellID->1122911449,ExpressionUUID->"92ac9f0b-ee9b-473e-a1b0-116a912bcdd0"],
+
+Cell["Tutorial", "Categorization",
+ CellLabel->"Entity Type",
+ CellID->686433507,ExpressionUUID->"42f179a2-5985-429e-8a53-eaef0eb8edd1"],
+
+Cell["ChernSimons", "Categorization",
+ CellLabel->"Paclet Name",
+ CellID->605800465,ExpressionUUID->"5ee37782-a9f3-410a-9c77-31ee5fde0f9c"],
+
+Cell["ChernSimons`", "Categorization",
+ CellLabel->"Context",
+ CellID->468444828,ExpressionUUID->"ede4e8bf-a791-499c-bac0-9252a967c621"],
+
+Cell["ChernSimons/tutorial/HomologyOfTheDegenerateCircleTwist", \
+"Categorization",
+ CellLabel->"URI",ExpressionUUID->"6eb53721-e589-476b-ad99-b830de2e7f13"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Keywords", "KeywordsSection",
+ CellID->1427428552,ExpressionUUID->"cad3e2f5-97ed-4ec0-b746-8f0b1d4c7db5"],
+
+Cell["circle", "Keywords",
+ CellID->1251852827,ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd"],
+
+Cell["cyclic words", "Keywords",
+ CellID->1251852827,ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd"],
+
+Cell["twisted homology", "Keywords",
+ CellID->1251852827,ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd"],
+
+Cell["degenerate Maurer-Cartan element", "Keywords",
+ CellID->1251852827,ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd"],
+
+Cell["exact rank", "Keywords",
+ CellID->1251852827,ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd"]
+}, Closed]]
+}, Open  ]]
+},
+WindowSize->{700, 771},
+WindowMargins->{{4, Automatic}, {Automatic, 0}},
+TaggingRules->{
+ "Metadata" -> {
+   "title" -> "HomologyOfTheDegenerateCircleTwist", "context" -> 
+    "ChernSimons`", 
+    "keywords" -> {
+     "circle", "cyclic words", "twisted homology", 
+      "degenerate Maurer-Cartan element", "exact rank"}, "summary" -> "", 
+    "paclet" -> "ChernSimons", "uri" -> 
+    "ChernSimons/tutorial/HomologyOfTheDegenerateCircleTwist", "type" -> 
+    "Tutorial", "index" -> True, "language" -> "en"}},
+CreateCellID->True,
+CellContext->CellGroup,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "TechNotePageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"d301168b-d1fb-48ec-b587-e40ee4be4221"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 139, 1, 70, "Title",ExpressionUUID->"4ddb5767-1f00-4973-a411-49eacd07850d",
+ CellID->509267359],
+Cell[718, 25, 2145, 59, 70, "Text",ExpressionUUID->"678c8dec-722d-40a9-a823-0fe5f3ef3f31"],
+Cell[2866, 86, 112, 0, 70, "Section",ExpressionUUID->"de1f58ec-125c-472b-b3a4-e2e3da351a25"],
+Cell[2981, 88, 1321, 41, 70, "Text",ExpressionUUID->"e5747357-a900-4cba-940a-c5058912452f"],
+Cell[CellGroupData[{
+Cell[4327, 133, 882, 25, 70, "Input",ExpressionUUID->"840a1b6f-2724-4b95-a45a-ef648b5d4859"],
+Cell[5212, 160, 110, 1, 70, "Output",ExpressionUUID->"500de492-dcf4-4076-9398-ca7518ddf10e"]
+}, Open  ]],
+Cell[5337, 164, 2100, 67, 70, "Text",ExpressionUUID->"478c94c6-ed37-4105-9c9c-aec578ea3323"],
+Cell[7440, 233, 532, 17, 70, "DisplayFormula",ExpressionUUID->"db7064a1-3a91-4d7c-95c3-15a31bc9d055"],
+Cell[7975, 252, 531, 14, 70, "Text",ExpressionUUID->"ee774923-3e2a-4b83-9802-1412a17f6215"],
+Cell[8509, 268, 1069, 29, 70, "Text",ExpressionUUID->"3b481859-0e90-4449-acd3-c75796e88b16"],
+Cell[CellGroupData[{
+Cell[9603, 301, 2608, 65, 70, "Input",ExpressionUUID->"4f4fb67d-a61d-424a-82ef-1d374f430339"],
+Cell[12214, 368, 164, 3, 70, "Output",ExpressionUUID->"466c273d-ac78-432d-98a4-8a391797e119"]
+}, Open  ]],
+Cell[12393, 374, 566, 11, 70, "Text",ExpressionUUID->"9cf3b526-fe4e-4ea0-aca4-6bbb1c9d21fb"],
+Cell[CellGroupData[{
+Cell[12984, 389, 2538, 67, 70, "Input",ExpressionUUID->"e6bf939f-a289-465e-8e73-d9fe789e6106"],
+Cell[15525, 458, 175, 3, 70, "Output",ExpressionUUID->"d901e06e-2d25-4064-850c-50f7757d8c4b"]
+}, Open  ]],
+Cell[15715, 464, 95, 0, 70, "Section",ExpressionUUID->"223fc877-0aae-46b4-ba29-7a430f50cb8e"],
+Cell[15813, 466, 661, 18, 70, "Text",ExpressionUUID->"78847556-4362-45a7-8787-cfafe9f0e1f6"],
+Cell[CellGroupData[{
+Cell[16499, 488, 1026, 28, 70, "Input",ExpressionUUID->"4103a435-7a6d-4ad5-a229-54b8b0311c25"],
+Cell[17528, 518, 155, 3, 70, "Output",ExpressionUUID->"7be0a4a0-5264-4293-8033-5726f254ed88"]
+}, Open  ]],
+Cell[17698, 524, 615, 21, 70, "Text",ExpressionUUID->"4ccfb089-4e04-423a-b0b9-9dc5977be582"],
+Cell[18316, 547, 109, 0, 70, "Section",ExpressionUUID->"558ee5ee-42b4-4d96-82d5-466df1c99019"],
+Cell[18428, 549, 814, 19, 70, "Text",ExpressionUUID->"fd3620ba-6425-4d09-8b65-27ce2cdde1d8"],
+Cell[CellGroupData[{
+Cell[19267, 572, 2014, 51, 70, "Input",ExpressionUUID->"ac6b6ba1-712c-4ffc-8beb-272b96fc100a"],
+Cell[21284, 625, 412, 11, 70, "Output",ExpressionUUID->"b4d39ec8-2113-4759-aa3b-e2141dffa53b"]
+}, Open  ]],
+Cell[21711, 639, 352, 11, 70, "Text",ExpressionUUID->"63183a56-3d69-4d87-9b5c-33b5acfe8a60"],
+Cell[CellGroupData[{
+Cell[22088, 654, 190, 2, 70, "TutorialMoreAboutSection",ExpressionUUID->"5257eb3e-c622-464d-9014-cc39ccdeadf5",
+ CellID->23220180],
+Cell[22281, 658, 638, 18, 70, "TutorialMoreAbout",ExpressionUUID->"1599bb27-07ea-4f36-962d-7fdaad2c70cb"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[22956, 681, 128, 1, 70, "RelatedTutorialsSection",ExpressionUUID->"b2e45423-8573-455e-a176-5d94c88daeca",
+ CellID->415694126],
+Cell[23087, 684, 399, 9, 70, "RelatedTutorials",ExpressionUUID->"6313240c-08de-4812-ad1a-fdc4a7ddccdc"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[23535, 699, 110, 1, 70, "MetadataSection",ExpressionUUID->"38acdcf9-123b-4203-93d8-59fc1f9c4ab9",
+ CellID->311882160],
+Cell[23648, 702, 476, 12, 70, "History",ExpressionUUID->"72ab9502-89c9-4b16-9ce4-9a5270f3244a",
+ CellID->341476719],
+Cell[CellGroupData[{
+Cell[24149, 718, 123, 1, 70, "CategorizationSection",ExpressionUUID->"92ac9f0b-ee9b-473e-a1b0-116a912bcdd0",
+ CellID->1122911449],
+Cell[24275, 721, 136, 2, 70, "Categorization",ExpressionUUID->"42f179a2-5985-429e-8a53-eaef0eb8edd1",
+ CellID->686433507],
+Cell[24414, 725, 139, 2, 70, "Categorization",ExpressionUUID->"5ee37782-a9f3-410a-9c77-31ee5fde0f9c",
+ CellID->605800465],
+Cell[24556, 729, 136, 2, 70, "Categorization",ExpressionUUID->"ede4e8bf-a791-499c-bac0-9252a967c621",
+ CellID->468444828],
+Cell[24695, 733, 157, 2, 70, "Categorization",ExpressionUUID->"6eb53721-e589-476b-ad99-b830de2e7f13"]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[24889, 740, 111, 1, 70, "KeywordsSection",ExpressionUUID->"cad3e2f5-97ed-4ec0-b746-8f0b1d4c7db5",
+ CellID->1427428552],
+Cell[25003, 743, 102, 1, 70, "Keywords",ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd",
+ CellID->1251852827],
+Cell[25108, 746, 108, 1, 70, "Keywords",ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd",
+ CellID->1251852827],
+Cell[25219, 749, 112, 1, 70, "Keywords",ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd",
+ CellID->1251852827],
+Cell[25334, 752, 128, 1, 70, "Keywords",ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd",
+ CellID->1251852827],
+Cell[25465, 755, 106, 1, 70, "Keywords",ExpressionUUID->"7d839546-a25f-4ff1-84c3-c40cc0be71bd",
+ CellID->1251852827]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
