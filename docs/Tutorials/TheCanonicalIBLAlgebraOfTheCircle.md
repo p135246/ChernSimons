@@ -1,7 +1,7 @@
 ---
 Template: TechNote
 Name: TheCanonicalIBLAlgebraOfTheCircle
-Title: Which Circle Brackets Survive the Canonical Twist?
+Title: The Canonical IBL Algebra of the Circle
 Context: ChernSimons`
 Paclet: ChernSimons
 URI: ChernSimons/tutorial/TheCanonicalIBLAlgebraOfTheCircle

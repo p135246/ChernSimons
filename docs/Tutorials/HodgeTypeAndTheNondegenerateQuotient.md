@@ -1,7 +1,7 @@
 ---
 Template: TechNote
 Name: HodgeTypeAndTheNondegenerateQuotient
-Title: Can a Hodge Extension Repair the Degree-Four Quotient?
+Title: Hodge Type and the Nondegenerate Quotient
 Context: ChernSimons`
 Paclet: ChernSimons
 URI: ChernSimons/tutorial/HodgeTypeAndTheNondegenerateQuotient

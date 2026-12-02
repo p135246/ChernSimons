@@ -1,7 +1,7 @@
 ---
 Template: TechNote
 Name: FromASullivanModelToAnIBLAlgebra
-Title: A String Self-Bracket on the Complex Projective Plane
+Title: From a Sullivan Model to an IBL Algebra
 Context: ChernSimons`
 Paclet: ChernSimons
 URI: ChernSimons/tutorial/FromASullivanModelToAnIBLAlgebra

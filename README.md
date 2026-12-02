@@ -12,10 +12,10 @@ Choose a question and evaluate the notebook from top to bottom. In the Wolfram D
 
 ### Worked tutorials
 
-- [A String Self-Bracket on the Complex Projective Plane](docs/Tutorials/FromASullivanModelToAnIBLAlgebra.md) finds a nonzero reduced loop class and gives a primitive for its self-bracket.
-- [Can a Hodge Extension Repair the Degree-Four Quotient?](docs/Tutorials/HodgeTypeAndTheNondegenerateQuotient.md) constructs a coexact primitive and checks that the extra degree-two cohomology class disappears.
+- [From a Sullivan Model to an IBL Algebra](docs/Tutorials/FromASullivanModelToAnIBLAlgebra.md) finds a nonzero reduced loop class and gives a primitive for its self-bracket.
+- [Hodge Type and the Nondegenerate Quotient](docs/Tutorials/HodgeTypeAndTheNondegenerateQuotient.md) constructs a coexact primitive and checks that the extra degree-two cohomology class disappears.
 - [The Propagator Jump and Circle Graph Weights](docs/Tutorials/TheStandardPropagatorOnTheCircle.md) plots the cut kernel, compares endpoint derivatives, and computes five exact graph weights.
-- [Which Circle Brackets Survive the Canonical Twist?](docs/Tutorials/TheCanonicalIBLAlgebraOfTheCircle.md) computes surviving brackets and checks explicit primitives for the others in a finite range.
+- [The Canonical IBL Algebra of the Circle](docs/Tutorials/TheCanonicalIBLAlgebraOfTheCircle.md) computes surviving brackets and checks explicit primitives for the others in a finite range.
 
 ### Research computations
 
