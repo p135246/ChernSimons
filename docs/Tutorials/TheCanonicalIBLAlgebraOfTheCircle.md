@@ -7,125 +7,58 @@ Paclet: ChernSimons
 URI: ChernSimons/tutorial/TheCanonicalIBLAlgebraOfTheCircle
 Keywords: [circle, canonical Maurer-Cartan element, Hochschild differential, cyclic words, alphabet, x squared y]
 RelatedGuides: [ChernSimons, CanonicalLieBialgebra, BeilinsonDrinfeldFormalism]
-RelatedTutorials: [FromASullivanModelToAnIBLAlgebra, HodgeTypeAndTheNondegenerateQuotient]
+RelatedTutorials: [FromASullivanModelToAnIBLAlgebra, HodgeTypeAndTheNondegenerateQuotient, TheStandardPropagatorOnTheCircle]
 ---
 
-The alphabet the rest of this paclet is written against, a letter $x$ of degree $-1$, a letter $y$ of degree $0$ and the single pairing value $\langle x,y\rangle = 1$, is not an arbitrary choice of example. It is what the construction of the companion tutorial produces when it is fed the minimal model of $S^1$. This tutorial runs it, and then checks the three facts about the circle that the paper's Section 2 proves.
+In the canonical twist of the cyclic algebra of $H^*(S^1)$, both $[x,y^2]$ and $[x^3,y^2]$ are nonzero on cochains. Which of them survives in homology? We compute both brackets and look for a primitive. This gives a test we can repeat for other mixed brackets $[x^a,y^b]$.
 
-## The model of the circle
+## Compute the two brackets
 
-$H^*(S^1)$ is free on one generator of degree $1$, so the minimal model is $\Lambda(v)$ with $|v| = 1$ and zero differential. Since $|v|$ is odd, $v^2 = 0$, and the algebra is two-dimensional to begin with.
-
-```wl
-circle = SullivanModel["Circle"];
-{Normal[circle["Generators"]], circle["Orientation"], circle["Degree"]}
-```
-
-<!-- => {{v -> 1}, <|v -> 1|>, 1} -->
+The cohomology algebra of the circle is $\Lambda(v)$ with $v$ of degree $1$ and orientation $\mathcal{O}(v)=1$. Its pairing is perfect, so the nondegenerate quotient gives back the same algebra. We label its dual letters by $x$ and $y$, corresponding to $1$ and $v$. The triple product determines the canonical Maurer-Cartan element $x^2y$.
 
 ```wl
-Table[SullivanModelBasis[circle, k], {k, 0, 3}]
-```
-
-<!-- => {{1}, {v}, {}, {}} -->
-
-The orientation is $1$ on $v$ itself, so it is "the coefficient of $v$": on the circle, integration. The pairing $\langle v_1,v_2\rangle = \mathcal{O}(v_1v_2)$ is already perfect: nothing is degenerate, and the model is its own nondegenerate quotient.
-
-```wl
-quotient = NondegenerateQuotient[circle];
-{quotient["Basis"], quotient["Degrees"], quotient["Pairing"]}
-```
-
-<!-- => {{1, v}, {0, 1}, {{0, 1}, {1, 0}}} -->
-
-```wl
-HodgeTypeQ[circle]
-```
-
-<!-- => True -->
-
-## The alphabet, named
-
-Shifting down by one and naming the two basis vectors $x$ and $y$ gives the alphabet. The shift turns the graded symmetric pairing of degree $1$ into a graded antisymmetric pairing of degree $-1$, which is $n-2$.
-
-```wl
-pairing = GradedPairing[quotient, {x, y}];
-{Normal[pairing["Degrees"]], pairing["Degree"]}
-```
-
-<!-- => {{x -> -1, y -> 0}, -1} -->
-
-```wl
-Normal[pairing["Values"]]
-```
-
-<!-- => {{x, x} -> 0, {x, y} -> 1, {y, x} -> -1, {y, y} -> 0} -->
-
-This is the running example of every reference page in the paclet, on the nose:
-
-```wl
-KeyDrop[pairing, "Algebra"] === GradedPairing[<|x -> -1, y -> 0|>, <|{x, y} -> 1|>]
-```
-
-<!-- => True -->
-
-The one thing the derived object carries that the hand-written one does not is the algebra it came from, under the key `"Algebra"`; that is what lets [CanonicalMaurerCartan]() work from it.
-
-## The element $x^2y$
-
-The triple product of the two-dimensional algebra has one value up to symmetry, $\mathcal{O}(1\cdot 1\cdot v) = 1$, so the canonical Maurer-Cartan element is a single cyclic word of length three. The element is a [MaurerCartanElement]() whose one part $\mathfrak{m}_{1,0}$ is that word.
-
-```wl
+circle = NondegenerateQuotient[SullivanModel["Circle"]];
+pairing = GradedPairing[circle, {x, y}];
 m = CanonicalMaurerCartan[pairing];
 m[{1, 0}]
 ```
 
 <!-- => CyclicWord[{x, x, y}] -->
 
-That is $\mathfrak{m}^{\mathrm{can}}_{1,0} = x^2y$, coefficient and all. It is the element the paper's Section 2 starts from. The general formula sums over all $3^3$ index triples with the reversal sign and a factor $\tfrac13$; here three of them are nonzero, they agree after the cyclic rotations are normalised, and the $\tfrac13$ cancels.
+The bracket contracts one $x$ against one $y$. For the words below, every contraction gives the same cyclic word with the same sign. There are two contractions for $[x,y^2]$ and six for $[x^3,y^2]$.
 
 ```wl
-RelationsQ[m]
+mixedWord[a_, b_] := CyclicWord[Join[ConstantArray[x, a], ConstantArray[y, b]]];
+bracket[a_, b_] := CanonicalLieBracket[mixedWord[a, 0], mixedWord[0, b], pairing];
+{bracket[1, 2], bracket[3, 2]}
 ```
 
-<!-- => True -->
+<!-- => {-2 CyclicWord[{y}], -6 CyclicWord[{x, x, y}]} -->
 
-## The three facts
+## Find a primitive
 
-The Hochschild differential. Twisting $\mathfrak{q}_{2,1,0}$ by $\mathfrak{m}^{\mathrm{can}}$ gives $\mathfrak{q}^{\mathfrak{m}}_{1,1,0} = \mathrm{H}d^*$, which inserts one letter $x$: on the words $x^ay^b$ it is $x^{a+1}y^b$ for $a$ odd and $0$ for $a$ even.
+The pure words $x^a$ for odd $a$ and $y^b$ are cycles. The twisted differential raises word length by one and preserves the number of $y$ letters. On the mixed words $x^a y^b$ with $a$ odd and $b\ge 1$, it inserts one $x$. To find a primitive for $-6x^2y$, try $-6xy$.
 
 ```wl
-{TwistedDifferential[m, CyclicWord[{x, y, y}]],
- TwistedDifferential[m, CyclicWord[{x, x, x, y}]]}
+{TwistedDifferential[m, mixedWord[0, 1]],
+ TwistedDifferential[m, -6 mixedWord[1, 1]] === bracket[3, 2]}
 ```
 
-<!-- => {CyclicWord[{x, x, y, y}], CyclicWord[{x, x, x, x, y}]} -->
+<!-- => {0, True} -->
+
+The second bracket is therefore a boundary. The first is a nonzero multiple of the length-one cycle $y$. The complex uses words of positive length, so a length-one cycle has no incoming differential.
+
+## Check the same pattern at other lengths
+
+For odd $a\ge 3$ and $b\ge 2$, the bracket is $-ab\,x^{a-1}y^{b-1}$, with primitive $-ab\,x^{a-2}y^{b-1}$. When $a=1$, the bracket is $-b\,y^{b-1}$. A possible primitive would have length $b-2$ and would need to contain $b-1$ letters $y$, which is impossible. The next cell displays the surviving brackets for $b=2,\ldots,5$ and checks every proposed primitive for $a=3,5$ in that range.
 
 ```wl
-{TwistedDifferential[m, CyclicWord[{x, x, y}]],
- TwistedDifferential[m, CyclicWord[{x, x, x, x, y}]]}
+{Table[bracket[1, b], {b, 2, 5}],
+ And @@ Flatten[Table[
+   TwistedDifferential[m, -a b mixedWord[a - 2, b - 1]] === bracket[a, b],
+   {a, {3, 5}}, {b, 2, 5}]]}
 ```
 
-<!-- => {0, 0} -->
+<!-- => {{-2 CyclicWord[{y}], -3 CyclicWord[{y, y}], -4 CyclicWord[{y, y, y}], -5 CyclicWord[{y, y, y, y}]}, True} -->
 
-The bracket and the co-bracket as surfaces, the strings propagating from the top to the bottom: each red curve is a pairing that annihilates two letters and produces a scalar, and there is exactly one interacting pair in each operation.
-
-![The bracket and the co-bracket of cyclic words as surfaces](../images/StringOperations.png "ExampleImage")
-
-The bracket. $\mathfrak{q}_{2,1,0}(x^a\odot y^b) = -ab\,x^{a-1}y^{b-1}$, the deleted pair always being one $x$ and one $y$:
-
-```wl
-CanonicalLieBracket[CyclicWord[{x, x, x}], CyclicWord[{y, y}], pairing]
-```
-
-<!-- => -6 CyclicWord[{x, x, y}] -->
-
-The co-bracket. $\mathfrak{q}_{1,2,0}(xy^k) = -\sum_{i+j=k-1,\ i,j\ge 1} y^i\odot y^j$, so on $xy^4$ the two ordered pairs $(1,2)$ and $(2,1)$ give the same symmetric monomial twice:
-
-```wl
-CanonicalLieCobracket[CyclicWord[{x, y, y, y, y}], pairing]
-```
-
-<!-- => -2 SymmetricProduct[CyclicWord[{y}], CyclicWord[{y, y}]] -->
-
-Everything past this point, the Chern-Simons Maurer-Cartan element, the Bernoulli numbers and the gauge invariant $\rho_{1,1} = -1/24$, happens inside this alphabet, and is what the rest of the paclet computes.
+These calculations give the mixed brackets on the homology of the canonical algebraic twist. The geometric string bracket on the circle has a separate description in terms of loop winding numbers.
